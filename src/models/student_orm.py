@@ -23,7 +23,7 @@ class StudentORM(Base):
                 f"birth_date={self.birth_date}, enroll_date={self.enroll_date}>")
 
 
-async def main():
+'''async def main():
     await init_db()
 
     async for db in get_db():
@@ -52,4 +52,4 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(main())'''

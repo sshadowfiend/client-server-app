@@ -5,9 +5,11 @@ from sqlalchemy.ext.asyncio import (
     async_sessionmaker,
     AsyncSession
 )
+from src.core.config import settings
 
 
-engine = create_async_engine(url="postgresql+asyncpg://postgres:postgres@localhost:5432/client_server_app")
+engine = create_async_engine(url=settings.DB_URL)
+
 
 async_session_factory = async_sessionmaker(
     bind=engine,
