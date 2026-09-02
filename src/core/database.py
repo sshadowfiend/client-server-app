@@ -7,12 +7,12 @@ from sqlalchemy.ext.asyncio import (
 )
 
 
-engine = create_async_engine(url="")
+engine = create_async_engine(url="postgresql+asyncpg://postgres:postgres@localhost:5432/client_server_app")
 
 async_session_factory = async_sessionmaker(
     bind=engine,
     autoflush=False,
-    expire_on_commit=False
+    expire_on_commit=False,
 )
 
 Base = declarative_base()
@@ -30,4 +30,5 @@ async def get_db() -> AsyncGenerator[AsyncSession, Any]:
 
 async def init_db() -> None:
     async with engine.begin() as conn:
-        conn.run_sync(Base.metadata.create_all())
+        await conn.run_sync(Base.metadata.drop_all)
+        await conn.run_sync(Base.metadata.create_all)
