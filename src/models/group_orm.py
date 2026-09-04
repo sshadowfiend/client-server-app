@@ -1,19 +1,40 @@
 import uuid
-from sqlalchemy import Uuid, String
+from sqlalchemy import Uuid, String, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from typing import List, TYPE_CHECKING
 from src.core.database import Base
+from src.models.annotations import uuid_an, unique_str_an
 
 if TYPE_CHECKING:
     from src.models.student_orm import StudentORM
+    from src.models.instructor_orm import InstructorORM
+    from src.models.department_orm import DepartmentORM
 
 
 class GroupORM(Base):
     __tablename__ = "groups"
 
-    group_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    name: Mapped[str] = mapped_column(String(40), index=True, unique=True)
-    students: Mapped[List["StudentORM"]] = relationship("StudentORM", back_populates="group", cascade="all, delete-orphan")
+    group_id: Mapped[uuid_an]
+    name: Mapped[unique_str_an]
+
+    students: Mapped[List["StudentORM"]] = relationship(
+        "StudentORM",
+        back_populates="group"
+    )
+
+    instructor_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("instructors.instructor_id"))
+    instructor: Mapped["InstructorORM"] = relationship(
+        "InstructorORM",
+        back_populates="groups"
+    )
+
+    department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.department_id"))
+    department: Mapped["DepartmentORM"] = relationship(
+        "DepartmentORM",
+        back_populates="groups"
+    )
+
+    # Todo subject relationship many to many
 
     def __repr__(self) -> str:
-        return f"<group_id={self.group_id}, name={self.name}, students={self.students}>"
+        return f"<group_id={self.group_id}, name={self.name}>"
