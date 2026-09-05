@@ -1,7 +1,7 @@
 import datetime
 import uuid
 from typing import Annotated, Optional, List
-from pydantic import BaseModel, Field, field_validator, ValidationError
+from pydantic import BaseModel, Field, field_validator, ValidationError, ConfigDict
 
 
 class StudentBase(BaseModel):
@@ -11,9 +11,9 @@ class StudentBase(BaseModel):
     birth_date: Annotated[datetime.date, Field()]
     enroll_date: Annotated[datetime.date, Field()]
     photo: Annotated[Optional[bytes], Field(default=None)]
-    subjects: Annotated[List[str], Field()]
-    group: Annotated[str, Field()]
-    group_id: Annotated[uuid.UUID, Field()]
+    #subjects: Annotated[List[str], Field()]
+    #group: Annotated[str, Field()]
+    #group_id: Annotated[uuid.UUID, Field()]
 
     @field_validator("birth_date")
     @classmethod
@@ -29,6 +29,9 @@ class StudentCreate(StudentBase):
 
 
 class StudentResponse(StudentBase):
+
+    model_config = ConfigDict(from_attributes=True)
+
     student_id: Annotated[uuid.UUID, Field()]
 
 

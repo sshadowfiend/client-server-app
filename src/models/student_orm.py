@@ -24,7 +24,7 @@ class StudentORM(Base):
     enroll_date: Mapped[employ_date_an]
     photo: Mapped[photo_an]
 
-    group_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("groups.group_id"))
+    group_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("groups.group_id"), nullable=True)
     group: Mapped["GroupORM"] = relationship(
         "GroupORM",
         back_populates="students"

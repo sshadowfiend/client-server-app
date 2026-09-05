@@ -10,7 +10,7 @@ from src.models.utils.annotations import (
 
 if TYPE_CHECKING:
     from src.models.group_orm import GroupORM
-    from models.department_orm import DepartmentORM
+    from src.models.department_orm import DepartmentORM
 
 
 class InstructorORM(Base):

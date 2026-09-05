@@ -1,27 +1,28 @@
-import asyncio
-import datetime
-from uuid import UUID
+from contextlib import asynccontextmanager
 
-from sqlalchemy import select
-from src.models.instructor_orm import InstructorORM
-from src.models.subject_orm import SubjectORM
+import uvicorn
+from fastapi import FastAPI
 from src.models.department_orm import DepartmentORM
+from src.models.instructor_orm import InstructorORM
 from src.models.group_orm import GroupORM
 from src.models.student_orm import StudentORM
-from src.core.database import init_db, get_db
+from src.models.subject_orm import SubjectORM
+from src.models.utils.secodary_tables import subject_student, subject_group
+from src.routers.student_router import router as student_router
+from src.core.database import init_db
 
 
-async def main():
+@asynccontextmanager
+async def lifespan(_: FastAPI):
     await init_db()
+    yield
 
-    async for db in get_db():
-        students = await db.execute(select(StudentORM))
-        instructors = await db.execute(select(InstructorORM))
-        subjects = await db.execute(select(SubjectORM))
-        departments = await db.execute(select(DepartmentORM))
-        groups = await db.execute(select(GroupORM))
+app = FastAPI(lifespan=lifespan)
+app.include_router(student_router)
 
-        print(students)
+
+
+
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    uvicorn.run("main:app", port=8000, reload=True)
