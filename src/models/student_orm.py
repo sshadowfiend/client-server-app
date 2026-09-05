@@ -1,13 +1,17 @@
 import uuid
-from typing import Optional, List, TYPE_CHECKING
+from typing import TYPE_CHECKING, List
+from sqlalchemy import ForeignKey
 from sqlalchemy.orm import mapped_column, Mapped, relationship
-from sqlalchemy import String, Date, LargeBinary, Uuid, ForeignKey, ARRAY, select
 from src.core.database import Base
-from src.models.annotations import str_an, uuid_an, date_an, employ_date_an, photo_an
-
+from src.models.utils.secodary_tables import subject_student
+from src.models.utils.annotations import (
+    str_an, uuid_an, date_an,
+    employ_date_an, photo_an
+)
 
 if TYPE_CHECKING:
     from src.models.group_orm import GroupORM
+    from src.models.subject_orm import SubjectORM
 
 
 class StudentORM(Base):
@@ -26,9 +30,12 @@ class StudentORM(Base):
         back_populates="students"
     )
 
-    # Todo subjects relationship many to many
+    subjects: Mapped[List["SubjectORM"]] = relationship(
+        "SubjectORM",
+        secondary=subject_student,
+        back_populates="students"
+    )
 
     def __repr__(self) -> str:
         return (f"<student_id={self.student_id}, first_name={self.first_name}, last_name={self.last_name}, "
                 f"birth_date={self.birth_date}, enroll_date={self.enroll_date}>")
-

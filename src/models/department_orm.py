@@ -1,7 +1,7 @@
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, relationship
 from typing import TYPE_CHECKING, List
 from src.core.database import Base
-from src.models.annotations import uuid_an, str_an
+from models.utils.annotations import uuid_an, str_an
 
 if TYPE_CHECKING:
     from src.models.subject_orm import SubjectORM

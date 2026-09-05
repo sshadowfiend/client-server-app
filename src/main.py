@@ -3,7 +3,6 @@ import datetime
 from uuid import UUID
 
 from sqlalchemy import select
-
 from src.models.instructor_orm import InstructorORM
 from src.models.subject_orm import SubjectORM
 from src.models.department_orm import DepartmentORM

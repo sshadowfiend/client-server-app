@@ -1,14 +1,16 @@
 import uuid
-from sqlalchemy import Uuid, String, ForeignKey
+from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from typing import List, TYPE_CHECKING
 from src.core.database import Base
-from src.models.annotations import uuid_an, unique_str_an
+from src.models.utils.secodary_tables import subject_group
+from src.models.utils.annotations import uuid_an, unique_str_an
 
 if TYPE_CHECKING:
     from src.models.student_orm import StudentORM
     from src.models.instructor_orm import InstructorORM
     from src.models.department_orm import DepartmentORM
+    from src.models.subject_orm import SubjectORM
 
 
 class GroupORM(Base):
@@ -34,7 +36,11 @@ class GroupORM(Base):
         back_populates="groups"
     )
 
-    # Todo subject relationship many to many
+    subjects: Mapped[List["SubjectORM"]] = relationship(
+        "SubjectORM",
+        secondary=subject_group,
+        back_populates="groups"
+    )
 
     def __repr__(self) -> str:
         return f"<group_id={self.group_id}, name={self.name}>"

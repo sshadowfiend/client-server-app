@@ -50,3 +50,4 @@ class StudentUpdate(BaseModel):
         if value.year < 1900 or value > current_date:
             raise ValidationError("Некорректная дата рождения")
         return value
+

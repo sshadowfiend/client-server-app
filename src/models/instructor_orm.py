@@ -1,12 +1,12 @@
 import uuid
-from typing import Optional, TYPE_CHECKING, List
+from typing import TYPE_CHECKING, List
 from sqlalchemy.orm import mapped_column, Mapped, relationship
-from sqlalchemy import String, Date, LargeBinary, Uuid, ForeignKey
-
-
+from sqlalchemy import ForeignKey
 from src.core.database import Base
-from datetime import date
-from src.models.annotations import uuid_an, str_an, date_an, employ_date_an, photo_an
+from src.models.utils.annotations import (
+    uuid_an, str_an, date_an,
+    employ_date_an, photo_an
+)
 
 if TYPE_CHECKING:
     from src.models.group_orm import GroupORM
