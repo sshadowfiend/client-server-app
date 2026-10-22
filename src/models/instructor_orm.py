@@ -2,10 +2,9 @@ import uuid
 from typing import TYPE_CHECKING, List
 from sqlalchemy.orm import mapped_column, Mapped, relationship
 from sqlalchemy import ForeignKey
-from src.core.database import Base
+from src.core.infrastructure.database import BaseModel
 from src.models.utils.annotations import (
-    uuid_an, str_an, date_an,
-    employ_date_an, photo_an
+    str_40, birth_date, created_at, photo
 )
 
 if TYPE_CHECKING:
@@ -13,27 +12,22 @@ if TYPE_CHECKING:
     from src.models.department_orm import DepartmentORM
 
 
-class InstructorORM(Base):
+class InstructorORM(BaseModel):
     __tablename__ = "instructors"
 
-    instructor_id: Mapped[uuid_an]
-    first_name: Mapped[str_an]
-    last_name: Mapped[str_an]
-    birth_date: Mapped[date_an]
-    employ_date: Mapped[employ_date_an]
-    photo: Mapped[photo_an]
+    first_name: Mapped[str_40]
+    last_name: Mapped[str_40]
+    birth_date: Mapped[birth_date]
+    employ_date: Mapped[created_at]
+    photo: Mapped[photo]
+    department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id"))
 
     groups: Mapped[List["GroupORM"]] = relationship(
         "GroupORM",
         back_populates="instructor"
     )
 
-    department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.department_id"))
     department: Mapped["DepartmentORM"] = relationship(
         "DepartmentORM",
         back_populates="instructors"
     )
-
-    def __repr__(self):
-        return (f"<student_id={self.instructor_id}, first_name={self.first_name}, last_name={self.last_name}, "
-                f"birth_date={self.birth_date}, enroll_date={self.employ_date}>")

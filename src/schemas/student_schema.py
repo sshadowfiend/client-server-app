@@ -11,9 +11,6 @@ class StudentBase(BaseModel):
     birth_date: Annotated[datetime.date, Field()]
     enroll_date: Annotated[datetime.date, Field()]
     photo: Annotated[Optional[bytes], Field(default=None)]
-    #subjects: Annotated[List[str], Field()]
-    #group: Annotated[str, Field()]
-    #group_id: Annotated[uuid.UUID, Field()]
 
     @field_validator("birth_date")
     @classmethod
@@ -32,6 +29,9 @@ class StudentResponse(StudentBase):
 
     model_config = ConfigDict(from_attributes=True)
 
+    #subjects: Annotated[List[str], Field(default=None)]
+    #group: Annotated[str, Field(default=None)]
+    group_id: Annotated[uuid.UUID | None, Field(default=None)]
     student_id: Annotated[uuid.UUID, Field()]
 
 
@@ -42,8 +42,6 @@ class StudentUpdate(BaseModel):
     birth_date: Annotated[datetime.date, Field(default=None)]
     enroll_date: Annotated[datetime.date, Field(default=None)]
     photo: Annotated[Optional[bytes], Field(default=None)]
-    subjects: Annotated[List[str], Field(default=None)]
-    group: Annotated[str, Field(default=None)]
     group_id: Annotated[uuid.UUID, Field(default=None)]
 
     @field_validator("birth_date")

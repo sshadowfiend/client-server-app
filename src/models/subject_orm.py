@@ -2,9 +2,9 @@ import uuid
 from sqlalchemy import ForeignKey
 from typing import TYPE_CHECKING, List
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from src.core.database import Base
+from src.core.infrastructure.database import BaseModel
 from src.models.utils.secodary_tables import subject_student, subject_group
-from src.models.utils.annotations import uuid_an, str_an
+from src.models.utils.annotations import str_40
 
 if TYPE_CHECKING:
     from src.models.department_orm import DepartmentORM
@@ -12,13 +12,12 @@ if TYPE_CHECKING:
     from src.models.group_orm import GroupORM
 
 
-class SubjectORM(Base):
+class SubjectORM(BaseModel):
     __tablename__ = "subjects"
 
-    subject_id: Mapped[uuid_an]
-    name: Mapped[str_an]
+    name: Mapped[str_40]
+    department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id"))
 
-    department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.department_id"))
     department: Mapped["DepartmentORM"] = relationship(
         "DepartmentORM",
         back_populates="subjects"
@@ -35,6 +34,3 @@ class SubjectORM(Base):
         secondary=subject_group,
         back_populates="subjects"
     )
-
-    def __repr__(self) -> str:
-        return f"<subject_id={self.subject_id}, name={self.name}>"

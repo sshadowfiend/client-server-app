@@ -1,37 +1,37 @@
 from sqlalchemy import Column, Table, ForeignKey, Uuid
-from src.core.database import Base
+from src.core.infrastructure.database import BaseModel
 
 
 subject_student = Table(
     "subject_student",
-    Base.metadata,
-    Column(
+    BaseModel.metadata,
+Column(
         "student_id",
         Uuid(as_uuid=True),
-        ForeignKey("students.student_id"),
+        ForeignKey("students.id"),
         primary_key=True
     ),
     Column(
         "subject_id",
         Uuid(as_uuid=True),
-        ForeignKey("subjects.subject_id"),
+        ForeignKey("subjects.id"),
         primary_key=True
     )
 )
 
 subject_group = Table(
     "subject_group",
-    Base.metadata,
+    BaseModel.metadata,
     Column(
         "group_id",
         Uuid(as_uuid=True),
-        ForeignKey("groups.group_id"),
+        ForeignKey("groups.id"),
         primary_key=True
     ),
     Column(
         "subject_id",
         Uuid(as_uuid=True),
-        ForeignKey("subjects.subject_id"),
+        ForeignKey("subjects.id"),
         primary_key=True
     )
 )

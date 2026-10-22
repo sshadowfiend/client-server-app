@@ -2,11 +2,10 @@ import uuid
 from typing import TYPE_CHECKING, List
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import mapped_column, Mapped, relationship
-from src.core.database import Base
+from src.core.infrastructure.database import BaseModel
 from src.models.utils.secodary_tables import subject_student
 from src.models.utils.annotations import (
-    str_an, uuid_an, date_an,
-    employ_date_an, photo_an
+    str_40, birth_date, created_at, photo
 )
 
 if TYPE_CHECKING:
@@ -14,17 +13,16 @@ if TYPE_CHECKING:
     from src.models.subject_orm import SubjectORM
 
 
-class StudentORM(Base):
+class StudentORM(BaseModel):
     __tablename__ = "students"
 
-    student_id: Mapped[uuid_an]
-    first_name: Mapped[str_an]
-    last_name: Mapped[str_an]
-    birth_date: Mapped[date_an]
-    enroll_date: Mapped[employ_date_an]
-    photo: Mapped[photo_an]
+    first_name: Mapped[str_40]
+    last_name: Mapped[str_40]
+    birth_date: Mapped[birth_date]
+    enroll_date: Mapped[created_at]
+    photo: Mapped[photo]
+    group_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("groups.id"), nullable=True)
 
-    group_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("groups.group_id"), nullable=True)
     group: Mapped["GroupORM"] = relationship(
         "GroupORM",
         back_populates="students"
@@ -35,7 +33,3 @@ class StudentORM(Base):
         secondary=subject_student,
         back_populates="students"
     )
-
-    def __repr__(self) -> str:
-        return (f"<student_id={self.student_id}, first_name={self.first_name}, last_name={self.last_name}, "
-                f"birth_date={self.birth_date}, enroll_date={self.enroll_date}>")

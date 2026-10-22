@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -10,12 +11,10 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=SRC_PATH / ".env")
 
     DB_URL: str
-
-    DEBUG: bool
-
-    APP_HOST: str
-    APP_PORT: int
-    APP_NAME: str
+    DEBUG: bool = True
+    APP_HOST: str = "localhost"
+    APP_PORT: int = 8000
+    APP_NAME: str = "client-server-app"
 
 
 settings = Settings()

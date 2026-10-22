@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Mapped, relationship
 from typing import TYPE_CHECKING, List
-from src.core.database import Base
-from models.utils.annotations import uuid_an, str_an
+from src.core.infrastructure.database import BaseModel
+from .utils.annotations import str_40
 
 if TYPE_CHECKING:
     from src.models.subject_orm import SubjectORM
@@ -9,11 +9,10 @@ if TYPE_CHECKING:
     from src.models.group_orm import GroupORM
 
 
-class DepartmentORM(Base):
+class DepartmentORM(BaseModel):
     __tablename__ = "departments"
 
-    department_id: Mapped[uuid_an]
-    name: Mapped[str_an]
+    name: Mapped[str_40]
 
     subjects: Mapped[List["SubjectORM"]] = relationship(
         "SubjectORM",
@@ -29,7 +28,3 @@ class DepartmentORM(Base):
         "GroupORM",
         back_populates="department"
     )
-
-    def __repr__(self) -> str:
-        return f"<department_id={self.department_id}, name={self.name}>"
-
