@@ -2,7 +2,7 @@ import uuid
 from typing import List, Optional
 from fastapi import APIRouter, Depends, status
 from fastapi.responses import JSONResponse
-from src.schemas.student_schema import StudentResponse, StudentCreate, StudentUpdate
+from src.schemas.student_schemas import StudentResponse, StudentCreate, StudentUpdate
 from src.services.student_service import StudentService
 from src.services.utils.dependencies import get_student_service
 

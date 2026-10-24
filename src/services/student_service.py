@@ -3,7 +3,7 @@ from typing import List, Optional
 
 from fastapi import HTTPException, status, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.schemas.student_schema import StudentCreate, StudentUpdate, StudentResponse
+from src.schemas.student_schemas import StudentCreate, StudentUpdate, StudentResponse
 from src.repositories.student_repo import StudentRepo
 
 

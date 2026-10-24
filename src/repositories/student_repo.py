@@ -2,7 +2,7 @@ import uuid
 from typing import List, Optional
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.schemas.student_schema import StudentResponse, StudentCreate, StudentUpdate
+from src.schemas.student_schemas import StudentResponse, StudentCreate, StudentUpdate
 from src.models.student_orm import StudentORM
 
 
