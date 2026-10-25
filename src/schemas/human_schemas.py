@@ -8,9 +8,9 @@ class HumanBase(BaseModel):
 
     first_name: Annotated[str, Field(min_length=2, max_length=30)]
     last_name: Annotated[str, Field(min_length=2, max_length=30)]
-    birth_date: Annotated[datetime.date, Field()]
-    enroll_date: Annotated[datetime.date, Field()]
-    photo: Annotated[Optional[bytes], Field(default=None)]
+    birth_date: datetime.date
+    enroll_date: datetime.date
+    photo: Optional[bytes] = None
 
     @field_validator("birth_date")
     @classmethod
@@ -25,12 +25,12 @@ class HumanUpdate(HumanBase):
 
     first_name: Annotated[str, Field(min_length=2, max_length=30, default=None)]
     last_name: Annotated[str, Field(min_length=2, max_length=30, default=None)]
-    birth_date: Annotated[datetime.date, Field(default=None)]
-    enroll_date: Annotated[datetime.date, Field(default=None)]
+    birth_date: Optional[datetime.date] = None
+    enroll_date: Optional[datetime.date] = None
 
 
 class HumanResponse(HumanBase):
 
     model_config = ConfigDict(from_attributes=True)
 
-    id: Annotated[uuid.UUID, Field()]
+    id: uuid.UUID

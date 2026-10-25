@@ -19,6 +19,6 @@ class DepartmentResponse(BaseModel):
 
 
 class DepartmentFullResponse(DepartmentResponse):
-    subjects: Optional[List["SubjectResponse"]]
-    instructors: Optional[List["InstructorResponse"]]
-    groups: Optional[List["GroupResponse"]]
+    subjects: Optional[List["SubjectResponse"]] = None
+    instructors: Optional[List["InstructorResponse"]] = None
+    groups: Optional[List["GroupResponse"]] = None

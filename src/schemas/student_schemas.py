@@ -1,6 +1,5 @@
 import uuid
-from typing import Annotated, List, Optional, TYPE_CHECKING
-from pydantic import Field
+from typing import List, Optional, TYPE_CHECKING
 from .human_schemas import HumanBase, HumanUpdate, HumanResponse
 
 
@@ -10,7 +9,7 @@ if TYPE_CHECKING:
 
 
 class StudentBase(HumanBase):
-    group_id: Annotated[Optional[uuid.UUID], Field(default=None)]
+    group_id: Optional[uuid.UUID] = None
 
 
 class StudentCreate(StudentBase):
@@ -26,5 +25,5 @@ class StudentResponse(HumanResponse, StudentBase):
 
 
 class StudentFullResponse(StudentResponse):
-    group: Annotated[Optional["GroupResponse"], Field(default=None)]
-    subjects: Annotated[Optional[List["SubjectResponse"]], Field(default=None)]
+    group: Optional["GroupResponse"] = None
+    subjects: Optional[List["SubjectResponse"]] = None

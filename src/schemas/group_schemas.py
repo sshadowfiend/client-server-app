@@ -7,35 +7,33 @@ if TYPE_CHECKING:
     from .student_schemas import StudentResponse
     from .department_schemas import DepartmentResponse
     from .subject_schemas import SubjectResponse
+    from .instructor_schemas import InstructorResponse
 
 
 class GroupBase(BaseModel):
     name: Annotated[str, Field(min_length=2, max_length=30)]
-    instructor_id: Annotated[Optional[uuid.UUID], Field(default=None)]
-    department_id: Annotated[Optional[uuid.UUID], Field(default=None)]
+    instructor_id: Optional[uuid.UUID] = None
+    department_id: Optional[uuid.UUID] = None
 
 
 class GroupCreate(GroupBase):
     ...
 
 
-class GroupUpdate(BaseModel):
+class GroupUpdate(GroupBase):
     name: Annotated[Optional[str], Field(min_length=2, max_length=30, default=None)]
-    instructor_id: Annotated[Optional[uuid.UUID], Field(default=None)]
-    department_id: Annotated[Optional[uuid.UUID], Field(default=None)]
+
 
 
 class GroupResponse(GroupBase):
 
     model_config = ConfigDict(from_attributes=True)
 
-    id: Annotated[uuid.UUID, Field()]
-    instructor_id: Annotated[uuid.UUID, Field()]
-    department_id: Annotated[uuid.UUID, Field()]
+    id: uuid.UUID
 
 
 class GroupFullResponse(GroupResponse):
-    students: Annotated[Optional[List["StudentResponse"]], Field(default=None)]
-    subjects: Annotated[Optional[List["SubjectResponse"]], Field(default=None)]
-    instructor: Annotated[None, Field(default=None)]
-    department: Annotated[Optional["DepartmentResponse"], Field(default=None)]
+    students: Optional[List["StudentResponse"]] = None
+    subjects: Optional[List["SubjectResponse"]] = None
+    instructor: Optional["InstructorResponse"] = None
+    department: Optional["DepartmentResponse"] = None

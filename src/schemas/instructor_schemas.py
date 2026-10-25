@@ -10,7 +10,7 @@ if TYPE_CHECKING:
 
 
 class InstructorBase(HumanBase):
-    department_id: Annotated[Optional[uuid.UUID], Field(default=None)]
+    department_id: Optional[uuid.UUID] = None
 
 
 class InstructorCreate(InstructorBase):
@@ -26,5 +26,5 @@ class InstructorResponse(HumanResponse, InstructorBase):
 
 
 class InstructorFullResponse(InstructorResponse):
-    groups: Annotated[Optional[List["GroupResponse"]], Field(default=None)]
-    department: Annotated[Optional["DepartmentResponse"], Field(default=None)]
+    groups: Optional[List["GroupResponse"]] = None
+    department: Optional["DepartmentResponse"] = None
