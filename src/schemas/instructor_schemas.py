@@ -17,8 +17,8 @@ class InstructorCreate(InstructorBase):
     ...
 
 
-class InstructorUpdate(HumanUpdate, InstructorBase):
-    ...
+class InstructorUpdate(HumanUpdate):
+    department_id: Optional[uuid.UUID] = None
 
 
 class InstructorResponse(HumanResponse, InstructorBase):

@@ -16,8 +16,8 @@ class StudentCreate(StudentBase):
     ...
 
 
-class StudentUpdate(HumanUpdate, StudentBase):
-    ...
+class StudentUpdate(HumanUpdate):
+    group_id: Optional[uuid.UUID] = None
 
 
 class StudentResponse(HumanResponse, StudentBase):

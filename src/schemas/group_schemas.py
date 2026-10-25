@@ -24,7 +24,6 @@ class GroupUpdate(GroupBase):
     name: Annotated[Optional[str], Field(min_length=2, max_length=30, default=None)]
 
 
-
 class GroupResponse(GroupBase):
 
     model_config = ConfigDict(from_attributes=True)
