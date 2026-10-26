@@ -1,15 +1,15 @@
 import uuid
 from typing import List, Optional
-from fastapi import HTTPException, status
+from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.schemas.student_schemas import StudentCreate, StudentUpdate, StudentResponse
-from src.repositories.student_repo import StudentRepo
+from src.repositories.student_repo import StudentRepository
 
 
 class StudentService:
     def __init__(self, db: AsyncSession) -> None:
         self._db = db
-        self._repo = StudentRepo(db=db)
+        self._repo = StudentRepository(db=db)
 
     async def list(self) -> List[Optional[StudentResponse]]:
         all_students_orm = await self._repo.list()
@@ -33,7 +33,6 @@ class StudentService:
         await self._repo.update(student, payload)
         await self._db.commit()
         return StudentResponse.model_validate(student)
-
 
     async def delete(self, id: uuid.UUID) -> None:
         student = await self._repo.get(id=id)

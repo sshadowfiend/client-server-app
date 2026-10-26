@@ -1,17 +1,30 @@
 import uuid
-from typing import List, Optional, Any, Sequence
+from typing import List, Optional
 from sqlalchemy import select, exists
+from sqlalchemy.orm import joinedload, selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.schemas.student_schemas import StudentResponse, StudentCreate, StudentUpdate
+from src.schemas.student_schemas import StudentCreate, StudentUpdate, StudentFullResponse
 from src.models.student_orm import StudentORM
 
 
-class StudentRepo:
+class StudentRepository:
     def __init__(self, db: AsyncSession) -> None:
         self._db = db
 
     async def get(self, id: uuid.UUID) -> Optional[StudentORM]:
         return await self._db.get(StudentORM, id)
+
+    async def get_with_group(self, id: uuid.UUID) -> Optional[StudentORM]:
+        stmt = (
+            select(StudentORM)
+            .where(StudentORM.id == id)
+            .options(joinedload(StudentORM.group))
+        )
+        student = await self._db.execute(stmt)
+        return student.scalar_one_or_none()
+
+    async def get_full(self, id: uuid.UUID) -> StudentORM:
+        ...
 
     async def list(self) -> List[StudentORM]:
         students = await self._db.execute(select(StudentORM))
