@@ -1,9 +1,8 @@
-'''from contextlib import asynccontextmanager
-
+from contextlib import asynccontextmanager
 import uvicorn
 from fastapi import FastAPI
 from src.routers.student_router import router as student_router
-from src.core.database import init_db
+from src.core.infrastructure.database import init_db
 
 
 @asynccontextmanager
@@ -16,5 +15,5 @@ app.include_router(student_router)
 
 
 if __name__ == "__main__":
-    uvicorn.run("main:app", port=8000, reload=True)'''
+    uvicorn.run("main:app", port=8000, reload=True)
 

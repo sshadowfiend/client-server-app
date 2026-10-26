@@ -17,7 +17,7 @@ class HumanBase(BaseModel):
     def validate_birth_date(cls, value: datetime.date) -> datetime.date:
         current_date = datetime.date.today()
         if value.year < 1900 or value > current_date:
-            raise ValidationError("Incorrect date")
+            raise ValueError("Incorrect date")
         return value
 
 

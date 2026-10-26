@@ -1,6 +1,6 @@
 import uuid
-from typing import List, Optional
-from sqlalchemy import select
+from typing import List, Optional, Any, Sequence
+from sqlalchemy import select, exists
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.schemas.student_schemas import StudentResponse, StudentCreate, StudentUpdate
 from src.models.student_orm import StudentORM
@@ -10,29 +10,26 @@ class StudentRepo:
     def __init__(self, db: AsyncSession) -> None:
         self._db = db
 
-    async def get_all(self) -> List[StudentORM]:
-        all_students = await self._db.execute(select(StudentORM))
-        return all_students.scalars().all()
-
-    async def get_by_id(self, id: uuid.UUID) -> Optional[StudentORM]:
+    async def get(self, id: uuid.UUID) -> Optional[StudentORM]:
         return await self._db.get(StudentORM, id)
 
+    async def list(self) -> List[StudentORM]:
+        students = await self._db.execute(select(StudentORM))
+        return students.scalars().all()
+
     async def create(self, payload: StudentCreate) -> StudentORM:
-        new_student = StudentORM(**payload.model_dump())
-        self._db.add(new_student)
-        return new_student
+        student = StudentORM(**payload.model_dump())
+        self._db.add(student)
+        await self._db.flush()
+        return student
 
-    async def update(self, id: uuid.UUID, payload: StudentUpdate) -> Optional[StudentORM]:
-        student = await self.get_by_id(id=id)
-        if student:
-            for key, value in payload.model_dump().items():
-                setattr(student, key, value)
-            return student
-        return None
+    async def update(self, student: StudentORM, payload: StudentUpdate) -> StudentORM:
+        payload_dict = payload.model_dump(exclude_unset=True)
+        for key, value in payload_dict.items():
+            setattr(student, key, value)
+        await self._db.flush()
+        return student
 
-    async def delete(self, id: uuid.UUID) -> Optional[dict]:
-        student = await self.get_by_id(id=id)
-        if student:
-            await self._db.delete(student)
-            return {"status": "success"}
-        return None
+    async def delete(self, student: StudentORM) -> None:
+        await self._db.delete(student)
+        await self._db.flush()
