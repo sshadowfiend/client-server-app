@@ -9,7 +9,7 @@ from .engine import engine
 
 SessionLocal = async_sessionmaker(
     engine,
-    autoflush=True,
+    autoflush=False,
     expire_on_commit=False
 )
 

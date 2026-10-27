@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=SRC_PATH / ".env")
 
     DB_URL: str
+    TEST_DB_URL: str
     DEBUG: bool = True
     APP_HOST: str = "localhost"
     APP_PORT: int = 8000

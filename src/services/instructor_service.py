@@ -16,7 +16,10 @@ class InstructorService:
         self._repo = InstructorRepository(db=db)
 
     async def get_by_id(self, id: uuid.UUID) -> Optional[InstructorResponse]:
-        return await self._repo.get(id=id)
+        instructor = await self._repo.get(id=id)
+        if instructor is not None:
+            return InstructorResponse.model_validate(instructor)
+        return None
 
     async def list(self) -> List[InstructorResponse]:
         instructors_orm = await self._repo.list()
