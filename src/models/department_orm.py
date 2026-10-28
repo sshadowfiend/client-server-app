@@ -4,9 +4,10 @@ from src.core.infrastructure.database import BaseModel
 from .utils.annotations import str_40
 
 if TYPE_CHECKING:
-    from src.models.subject_orm import SubjectORM
-    from src.models.instructor_orm import InstructorORM
-    from src.models.group_orm import GroupORM
+    from .subject_orm import SubjectORM
+    from .instructor_orm import InstructorORM
+    from .group_orm import GroupORM
+    from .student_orm import StudentORM
 
 
 class DepartmentORM(BaseModel):
@@ -26,5 +27,10 @@ class DepartmentORM(BaseModel):
 
     groups: Mapped[List["GroupORM"]] = relationship(
         "GroupORM",
+        back_populates="department"
+    )
+
+    students: Mapped[List["StudentORM"]] = relationship(
+        "StudentORM",
         back_populates="department"
     )

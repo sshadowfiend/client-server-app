@@ -7,10 +7,10 @@ from src.models.utils.secodary_tables import subject_group
 from src.models.utils.annotations import unique_str_40
 
 if TYPE_CHECKING:
-    from src.models.student_orm import StudentORM
-    from src.models.instructor_orm import InstructorORM
-    from src.models.department_orm import DepartmentORM
-    from src.models.subject_orm import SubjectORM
+    from .student_orm import StudentORM
+    from .instructor_orm import InstructorORM
+    from .department_orm import DepartmentORM
+    from .subject_orm import SubjectORM
 
 
 class GroupORM(BaseModel):

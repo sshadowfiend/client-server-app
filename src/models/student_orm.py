@@ -9,8 +9,7 @@ from src.models.utils.annotations import (
 )
 
 if TYPE_CHECKING:
-    from src.models.group_orm import GroupORM
-    from src.models.subject_orm import SubjectORM
+    from src.models import GroupORM, SubjectORM, DepartmentORM
 
 
 class StudentORM(BaseModel):
@@ -22,9 +21,15 @@ class StudentORM(BaseModel):
     enroll_date: Mapped[created_at]
     photo: Mapped[photo]
     group_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("groups.id"), nullable=True)
+    department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id"), nullable=False)
 
     group: Mapped["GroupORM"] = relationship(
         "GroupORM",
+        back_populates="students"
+    )
+
+    department: Mapped["DepartmentORM"] = relationship(
+        "DepartmentORM",
         back_populates="students"
     )
 

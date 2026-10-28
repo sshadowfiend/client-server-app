@@ -7,9 +7,9 @@ from src.models.utils.secodary_tables import subject_student, subject_group
 from src.models.utils.annotations import str_40
 
 if TYPE_CHECKING:
-    from src.models.department_orm import DepartmentORM
-    from src.models.student_orm import StudentORM
-    from src.models.group_orm import GroupORM
+    from .department_orm import DepartmentORM
+    from .student_orm import StudentORM
+    from .group_orm import GroupORM
 
 
 class SubjectORM(BaseModel):

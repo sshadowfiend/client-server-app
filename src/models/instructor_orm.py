@@ -8,8 +8,8 @@ from src.models.utils.annotations import (
 )
 
 if TYPE_CHECKING:
-    from src.models.group_orm import GroupORM
-    from src.models.department_orm import DepartmentORM
+    from .group_orm import GroupORM
+    from .department_orm import DepartmentORM
 
 
 class InstructorORM(BaseModel):

@@ -12,10 +12,9 @@ class StudentService:
         self._student_repo = StudentRepository(db=db)
         self._group_repo = GroupRepository(db=db)
 
-    async def enroll(self):
-        groups = await self._group_repo.list()
-        if len(groups) == 0:
-            ...
+    async def enroll(self, student: StudentCreate) -> StudentResponse:
+        ...
+
 
     async def list(self) -> List[Optional[StudentResponse]]:
         all_students_orm = await self._student_repo.list()
