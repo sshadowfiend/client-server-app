@@ -12,4 +12,4 @@ unique_str_40 = Annotated[str, mapped_column(String(40), nullable=False, unique=
 
 photo = Annotated[Optional[bytes], mapped_column(LargeBinary, nullable=True, default=None)]
 
-created_at = Annotated[datetime.date, mapped_column(Date, default=datetime.datetime.today)]
+created_at = Annotated[datetime.date, mapped_column(Date, default=datetime.date.today)]
