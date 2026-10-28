@@ -20,6 +20,9 @@ class StudentService:
             raise ValueError(f"Department {payload.department_name} does not exist")
 
         # Todo добавить проверку наличия преподавателя на кафедре. Если нету -> ошибка
+        department_with_instructors = await self._department_repo.get_with_instructors(id=department_id)
+        if len(department_with_instructors.instructors) == 0:
+            raise Exception("No instructors in this department")
 
         # Todo проверить наличие хотя бы одной группы. Если есть,
         #  отдаем студента без группы и запускаем балансировку, если нет, создаем группу
