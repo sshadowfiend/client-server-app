@@ -1,7 +1,7 @@
 import uuid
 from typing import List
 from fastapi import APIRouter, Depends, status
-from src.schemas.student_schemas import StudentResponse, StudentCreate, StudentUpdate
+from src.schemas.student_schemas import StudentResponse, StudentEnroll, StudentUpdate
 from src.services.student_service import StudentService
 from src.services.utils.dependencies import StudentServiceDep
 
@@ -23,8 +23,8 @@ async def get_by_id(id: uuid.UUID, service: StudentServiceDep):
 
 
 @router.post("", response_model=StudentResponse, status_code=status.HTTP_201_CREATED)
-async def create(payload: StudentCreate, service: StudentServiceDep):
-    return await service.create(payload=payload)
+async def enroll(payload: StudentEnroll, service: StudentServiceDep):
+    return await service.enroll(payload=payload)
 
 
 @router.patch("/{id}", response_model=StudentResponse, status_code=status.HTTP_200_OK)
