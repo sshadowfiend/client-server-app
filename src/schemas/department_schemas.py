@@ -7,6 +7,7 @@ if TYPE_CHECKING:
     from .subject_schemas import SubjectResponse
     from .group_schemas import GroupResponse
     from .instructor_schemas import InstructorResponse
+    from .student_schemas import StudentResponse
 
 
 
@@ -22,3 +23,4 @@ class DepartmentFullResponse(DepartmentResponse):
     subjects: List["SubjectResponse"]
     instructors: Optional[List["InstructorResponse"]] = None
     groups: Optional[List["GroupResponse"]] = None
+    students: Optional[List["StudentResponse"]] = None

@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 
 class StudentBase(HumanBase):
     group_id: Optional[uuid.UUID] = None
+    department_id: uuid.UUID
 
 
 class StudentCreate(StudentBase):
@@ -18,6 +19,7 @@ class StudentCreate(StudentBase):
 
 class StudentUpdate(HumanUpdate):
     group_id: Optional[uuid.UUID] = None
+    department_id: Optional[uuid.UUID] = None
 
 
 class StudentResponse(HumanResponse, StudentBase):
