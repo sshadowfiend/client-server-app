@@ -1,8 +1,8 @@
 import uuid
 from typing import List, Optional
-from fastapi import HTTPException
+from fastapi import HTTPException, BackgroundTasks
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.schemas import StudentCreate, StudentUpdate, StudentResponse, StudentEnroll
+from src.schemas import StudentCreate, StudentUpdate, StudentResponse, StudentEnroll, GroupCreate
 from src.repositories import StudentRepository, GroupRepository, DepartmentRepository
 
 
@@ -19,26 +19,18 @@ class StudentService:
         if department_id is None:
             raise ValueError(f"Department {payload.department_name} does not exist")
 
-        # Todo добавить проверку наличия преподавателя на кафедре. Если нету -> ошибка
-        department_with_instructors = await self._department_repo.get_with_instructors(id=department_id)
-        if len(department_with_instructors.instructors) == 0:
-            raise Exception("No instructors in this department")
-
-        # Todo проверить наличие хотя бы одной группы. Если есть,
-        #  отдаем студента без группы и запускаем балансировку, если нет, создаем группу
-        #  и привязываем ее к преподу
-
-        # Todo добавить задачу в bg tasks и затем отдать результат по вебсокету после балансировки
+        count_instructors = await self._department_repo.count_instructors(department_id)
+        if count_instructors == 0:
+            raise ValueError(f"No instructors on department {payload.department_name}")
 
         create_schema = StudentCreate(
-            **payload.model_dump(exclude={"department_name"}),
+            **payload.model_dump(exclude={"department_name", "group_id"}),
             department_id=department_id
         )
 
         student_orm = await self._student_repo.create(payload=create_schema)
-
+        await self._db.commit()
         return StudentResponse.model_validate(student_orm)
-
 
     async def list(self) -> List[Optional[StudentResponse]]:
         all_students_orm = await self._student_repo.list()
@@ -47,6 +39,7 @@ class StudentService:
     async def get_by_id(self, id: uuid.UUID) -> Optional[StudentResponse]:
         student = await self._student_repo.get(id=id)
         if student is None:
+            # Изменить HTTP Exception на кастомный Exception
             raise HTTPException(status_code=404, detail=f"Student {id} not found")
         return StudentResponse.model_validate(student)
 

@@ -1,5 +1,7 @@
 import uuid
+import random
 from typing import Optional, List
+from string import ascii_lowercase
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from src.models import GroupORM
@@ -17,11 +19,8 @@ class GroupRepository:
         groups = await self._db.execute(select(GroupORM))
         return groups.scalars().all()
 
-    async def create(self, payload: GroupCreate) -> GroupORM:
-        group = GroupORM(**payload.model_dump())
-        self._db.add(group)
-        await self._db.flush()
-        return group
+    async def create(self) -> GroupORM:
+        ...
 
     async def update(self, group: GroupORM, payload: GroupUpdate) -> GroupORM:
         group_dict = payload.model_dump(exclude_unset=True)
