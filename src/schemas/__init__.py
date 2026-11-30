@@ -1,5 +1,5 @@
 from .student_schemas import (
-    StudentCreate, StudentUpdate, StudentResponse, StudentFullResponse, StudentEnroll
+    StudentCreate, StudentUpdate, StudentResponse, StudentFullResponse, StudentEnroll, StudentTransfer
 )
 from .group_schemas import (
     GroupCreate, GroupUpdate, GroupResponse, GroupFullResponse
@@ -14,6 +14,7 @@ from .subject_schemas import SubjectResponse, SubjectFullResponse
 __all__ = [
     "StudentCreate",
     "StudentEnroll",
+    "StudentTransfer",
     "StudentUpdate",
     "StudentResponse",
     "StudentFullResponse",

@@ -21,6 +21,10 @@ class StudentEnroll(StudentBase):
     department_name: Annotated[str, Field(min_length=2, max_length=30)]
 
 
+class StudentTransfer(StudentEnroll):
+    ...
+
+
 class StudentUpdate(HumanUpdate):
     group_id: Optional[uuid.UUID] = None
     department_id: Optional[uuid.UUID] = None
