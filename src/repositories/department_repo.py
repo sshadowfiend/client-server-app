@@ -4,8 +4,7 @@ from sqlalchemy import select, func
 from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models import InstructorORM
-from src.models import DepartmentORM
+from src.models import InstructorORM, DepartmentORM
 
 
 class DepartmentRepository:

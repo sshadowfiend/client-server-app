@@ -1,5 +1,5 @@
 import uuid
-from pydantic import Field
+from pydantic import Field, BaseModel
 from typing import List, Optional, TYPE_CHECKING, Annotated
 from .human_schemas import HumanBase, HumanUpdate, HumanResponse
 
@@ -21,8 +21,8 @@ class StudentEnroll(StudentBase):
     department_name: Annotated[str, Field(min_length=2, max_length=30)]
 
 
-class StudentTransfer(StudentEnroll):
-    ...
+class StudentTransfer(BaseModel):
+    department_name: Annotated[str, Field(min_length=2, max_length=30)]
 
 
 class StudentUpdate(HumanUpdate):
