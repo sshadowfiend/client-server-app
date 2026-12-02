@@ -10,7 +10,8 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=SRC_PATH / ".env")
 
-    DB_URL: str
+    ASYNC_DB_URL: str
+    SYNC_DB_URL: str
     TEST_DB_URL: str
     DEBUG: bool = True
     APP_HOST: str = "localhost"

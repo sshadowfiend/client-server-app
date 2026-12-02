@@ -1,5 +1,4 @@
 import uuid
-import datetime
 from pydantic import Field, BaseModel
 from typing import List, Optional, TYPE_CHECKING, Annotated
 from .human_schemas import HumanBase, HumanUpdate, HumanResponse
@@ -29,7 +28,6 @@ class StudentTransfer(BaseModel):
 class StudentUpdate(HumanUpdate):
     group_id: Optional[uuid.UUID] = None
     department_id: Optional[uuid.UUID] = None
-
 
 
 class StudentResponse(HumanResponse, StudentBase):

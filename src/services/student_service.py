@@ -31,7 +31,7 @@ class StudentService:
         new_department_id = await self._resolve_target_department(
             department_name=payload.department_name
         )
-        student = await self.get_by_id(id=student_id)
+        student = await self._get_orm_by_id(id=student_id)
         updated_student = await self._student_repo.update(
             student=student,
             payload=StudentUpdate(
@@ -58,7 +58,7 @@ class StudentService:
             raise ValueError(f"Student with id {id} not found")
         return student
 
-    async def list(self) -> List[Optional[StudentResponse]]:
+    async def list(self, filters) -> List[Optional[StudentResponse]]:
         all_students_orm = await self._student_repo.list()
         return [StudentResponse.model_validate(student) for student in all_students_orm]
 

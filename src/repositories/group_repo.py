@@ -19,7 +19,7 @@ class GroupRepository:
         groups = await self._db.execute(select(GroupORM))
         return groups.scalars().all()
 
-    async def create(self) -> GroupORM:
+    async def create(self, payload: GroupCreate) -> GroupORM:
         ...
 
     async def update(self, group: GroupORM, payload: GroupUpdate) -> GroupORM:

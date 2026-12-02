@@ -10,10 +10,13 @@ if TYPE_CHECKING:
     from .instructor_schemas import InstructorResponse
 
 
+#class GroupSchema(BaseModel):
+
+
 class GroupBase(BaseModel):
     name: Annotated[str, Field(min_length=2, max_length=30)]
+    department_id: uuid.UUID
     instructor_id: Optional[uuid.UUID] = None
-    department_id: Optional[uuid.UUID] = None
 
 
 class GroupCreate(GroupBase):

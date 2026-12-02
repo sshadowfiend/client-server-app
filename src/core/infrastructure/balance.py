@@ -1,4 +1,89 @@
+import uuid
+from math import ceil
+
+from anyio import current_effective_deadline
+from fastapi import Depends
+from sqlalchemy import select, create_engine, delete
+from sqlalchemy.orm import sessionmaker, selectinload
+
+from src.core.infrastructure.database.engine import engine
+from src.models import DepartmentORM, GroupORM
+from src.core.config import settings
+from src.schemas import GroupCreate
 
 
-def balance(students_count: int, instructors_count: int):
-    ...
+sync_engine = create_engine(
+    url=settings.SYNC_DB_URL,
+    echo=True,
+)
+
+Sync_session = sessionmaker(
+    sync_engine,
+    expire_on_commit=False,
+    autoflush=False
+)
+
+def get_sync_db():
+    db = Sync_session()
+    try:
+        yield db
+    except Exception:
+        db.rollback()
+        raise Exception
+    finally:
+        db.close()
+
+
+def balance(department_id) -> dict:
+    with Sync_session() as db:
+        department = db.get(DepartmentORM, department_id,
+            options=[
+                selectinload(DepartmentORM.students),
+                selectinload(DepartmentORM.instructors)
+            ]
+        )
+        department_name = department.name
+        students = department.students
+        instructors = department.instructors
+        count_students = len(students)
+        count_instructors = len(instructors)
+
+        # Удаляем старые группы
+        db.execute(delete(GroupORM).where(GroupORM.department_id == department_id))
+        db.flush()
+
+        a = ceil(count_students / 10)
+        b = min(count_students, count_instructors)
+        g = max(a, b)
+
+        if g > 0:
+            base, extra = divmod(count_students, g)
+            sizes = [base + (1 if i < extra else 0) for i in range(g)]
+
+            # Распределяем преподавателей
+            per_base, per_extra = divmod(g, count_instructors)
+            instructors_for_group = []
+            for index, instructor in enumerate(instructors):
+                cnt = per_base + (1 if index < per_extra else 0)
+                instructors_for_group.extend([instructor] * cnt)
+
+            groups = []
+            for i, (size, instructor) in enumerate(zip(sizes, instructors_for_group)):
+                g = GroupORM(
+                    name=f"{department_name}-{i + 1}",
+                    department_id=department_id,
+                    instructor_id=instructor.id
+                )
+                db.add(g)
+                groups.append(g)
+
+            db.flush()
+
+            # Распределяем студентов
+            cursor = 0
+            for g, size in zip(groups, sizes):
+                for student in students[cursor : cursor + size]:
+                    student.group_id = g.id
+                cursor += size
+
+        db.commit()
