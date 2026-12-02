@@ -1,7 +1,9 @@
 import uuid
 from typing import List
+from wsgiref.simple_server import server_version
+
 from fastapi import APIRouter, Depends, status
-from src.schemas.student_schemas import StudentResponse, StudentEnroll, StudentUpdate
+from src.schemas.student_schemas import StudentResponse, StudentEnroll, StudentUpdate, StudentTransfer
 from src.services.student_service import StudentService
 from src.services.utils.dependencies import StudentServiceDep
 
@@ -27,11 +29,16 @@ async def enroll(payload: StudentEnroll, service: StudentServiceDep):
     return await service.enroll(payload=payload)
 
 
-@router.patch("/{id}", response_model=StudentResponse, status_code=status.HTTP_200_OK)
+@router.post("/{id}/transfer", response_model=StudentResponse, status_code=status.HTTP_202_ACCEPTED)
+async def transfer(payload: StudentTransfer, id: uuid.UUID, service: StudentServiceDep):
+    return await service.transfer(payload=payload, student_id=id)
+
+
+@router.patch("/{id}", response_model=StudentResponse, status_code=status.HTTP_202_ACCEPTED)
 async def update(payload: StudentUpdate, id: uuid.UUID, service: StudentServiceDep):
     return await service.update(payload=payload, id=id)
 
 
-@router.delete("/{id}", status_code=status.HTTP_200_OK)
+@router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete(id: uuid.UUID, service: StudentServiceDep):
     return await service.delete(id=id)

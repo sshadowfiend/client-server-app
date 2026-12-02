@@ -1,9 +1,11 @@
 import uuid
+import datetime
 from typing import List, Optional
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 from src.schemas import StudentCreate, StudentUpdate, StudentResponse, StudentEnroll, StudentTransfer
 from src.repositories import StudentRepository, GroupRepository, DepartmentRepository
+from src.models import StudentORM
 
 
 class StudentService:
@@ -26,18 +28,16 @@ class StudentService:
         return StudentResponse.model_validate(student_orm)
 
     async def transfer(self, payload: StudentTransfer, student_id: uuid.UUID) -> StudentResponse:
-
         new_department_id = await self._resolve_target_department(
             department_name=payload.department_name
         )
-        student = await self._student_repo.get(id=student_id)
-
-        # Todo: подумать как менять enroll_date при переводе
+        student = await self.get_by_id(id=student_id)
         updated_student = await self._student_repo.update(
             student=student,
             payload=StudentUpdate(
                 department_id=new_department_id,
-                group_id=None
+                group_id=None,
+                enroll_date=datetime.date.today()
             )
         )
         await self._db.commit()
@@ -47,27 +47,20 @@ class StudentService:
         department_id = await self._department_repo.get_id_by_name(department_name)
         if department_id is None:
             raise ValueError(f"Department {department_name} does not exist")
-
         count_instructors = await self._department_repo.count_instructors(department_id)
         if count_instructors == 0:
             raise ValueError(f"No instructors on department {department_name}")
-
         return department_id
+
+    async def _get_orm_by_id(self, id: uuid.UUID) -> Optional[StudentORM]:
+        student = await self._student_repo.get(id=id)
+        if student is None:
+            raise ValueError(f"Student with id {id} not found")
+        return student
 
     async def list(self) -> List[Optional[StudentResponse]]:
         all_students_orm = await self._student_repo.list()
         return [StudentResponse.model_validate(student) for student in all_students_orm]
-
-    async def get_by_id(self, id: uuid.UUID) -> Optional[StudentResponse]:
-        student = await self._student_repo.get(id=id)
-        if student is None:
-            raise ValueError(f"Student with id {id} not found")
-        return StudentResponse.model_validate(student)
-
-    async def create(self, payload: StudentCreate) -> StudentResponse:
-        student = await self._student_repo.create(payload=payload)
-        await self._db.commit()
-        return StudentResponse.model_validate(student)
 
     async def update(self, id: uuid.UUID, payload: StudentUpdate) -> Optional[StudentResponse]:
         student = await self._student_repo.get(id=id)

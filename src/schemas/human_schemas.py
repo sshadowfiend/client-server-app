@@ -25,6 +25,7 @@ class HumanUpdate(HumanBase):
     first_name: Annotated[Optional[str], Field(min_length=2, max_length=30, default=None)]
     last_name: Annotated[Optional[str], Field(min_length=2, max_length=30, default=None)]
     birth_date: Optional[datetime.date] = None
+    enroll_date: Optional[datetime.date] = None
 
 
 class HumanResponse(HumanBase):
