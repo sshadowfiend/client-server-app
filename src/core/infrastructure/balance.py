@@ -1,15 +1,11 @@
+import asyncio
 import uuid
 from math import ceil
-
-from anyio import current_effective_deadline
-from fastapi import Depends
-from sqlalchemy import select, create_engine, delete
+from sqlalchemy import create_engine, delete
 from sqlalchemy.orm import sessionmaker, selectinload
-
-from src.core.infrastructure.database.engine import engine
 from src.models import DepartmentORM, GroupORM
 from src.core.config import settings
-from src.schemas import GroupCreate
+from .connection_manager import manager
 
 
 sync_engine = create_engine(
@@ -34,7 +30,7 @@ def get_sync_db():
         db.close()
 
 
-def balance(department_id) -> dict:
+def balance(department_id: uuid.UUID):
     with Sync_session() as db:
         department = db.get(DepartmentORM, department_id,
             options=[
@@ -87,3 +83,17 @@ def balance(department_id) -> dict:
                 cursor += size
 
         db.commit()
+
+
+async def run_balancing(department_id: uuid.UUID):
+    try:
+        await asyncio.to_thread(balance, department_id)
+        await manager.broadcast(
+            {"balance status": "completed"}
+        )
+    except Exception as e:
+        await manager.broadcast(
+            {"balance status": f"error {e}"}
+        )
+
+

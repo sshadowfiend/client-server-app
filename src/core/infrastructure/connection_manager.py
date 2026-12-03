@@ -26,23 +26,4 @@ class ConnectionManager:
                 self.disconnect(ws)
 
 
-'''manager = ConnectionManager()
-
-
-@app.websocket("/ws")
-async def ws_client(ws: WebSocket):
-    await manager.connect(ws)
-    try:
-        while True:
-            await ws.receive_json()
-    except WebSocketDisconnect:
-        manager.disconnect(ws)
-
-
-if __name__ == "__main__":
-    uvicorn.run("connection_manager:app", host="127.0.0.1", port=9000)'''
-
-
-
-
-
+manager = ConnectionManager()

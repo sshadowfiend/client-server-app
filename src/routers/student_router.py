@@ -1,11 +1,9 @@
 import uuid
 from typing import List
-from wsgiref.simple_server import server_version
-
-from fastapi import APIRouter, Depends, status
+from fastapi import APIRouter, Depends, status, BackgroundTasks
 from src.schemas.student_schemas import StudentResponse, StudentEnroll, StudentUpdate, StudentTransfer
-from src.services.student_service import StudentService
 from src.services.utils.dependencies import StudentServiceDep
+from src.core.infrastructure.balance import run_balancing
 
 
 router = APIRouter(
@@ -25,8 +23,10 @@ async def get_by_id(id: uuid.UUID, service: StudentServiceDep):
 
 
 @router.post("", response_model=StudentResponse, status_code=status.HTTP_201_CREATED)
-async def enroll(payload: StudentEnroll, service: StudentServiceDep):
-    return await service.enroll(payload=payload)
+async def enroll(payload: StudentEnroll, service: StudentServiceDep, bg: BackgroundTasks):
+    student = await service.enroll(payload=payload)
+    bg.add_task(run_balancing, student.department_id)
+    return student
 
 
 @router.post("/{id}/transfer", response_model=StudentResponse, status_code=status.HTTP_202_ACCEPTED)
@@ -42,3 +42,5 @@ async def update(payload: StudentUpdate, id: uuid.UUID, service: StudentServiceD
 @router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete(id: uuid.UUID, service: StudentServiceDep):
     return await service.delete(id=id)
+
+

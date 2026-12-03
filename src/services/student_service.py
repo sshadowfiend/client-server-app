@@ -12,7 +12,6 @@ class StudentService:
     def __init__(self, db: AsyncSession) -> None:
         self._db = db
         self._student_repo = StudentRepository(db=db)
-        self._group_repo = GroupRepository(db=db)
         self._department_repo = DepartmentRepository(db=db)
 
     async def enroll(self, payload: StudentEnroll) -> StudentResponse:
