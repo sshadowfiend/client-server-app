@@ -19,7 +19,7 @@ async def get_all(service: StudentServiceDep):
 
 @router.get("/{id}", response_model=StudentResponse, status_code=status.HTTP_200_OK)
 async def get_by_id(id: uuid.UUID, service: StudentServiceDep):
-    return await service.get_by_id(id=id)
+    return await service.get_orm_by_id(id=id)
 
 
 @router.post("", response_model=StudentResponse, status_code=status.HTTP_201_CREATED)
