@@ -1,10 +1,4 @@
-import uuid
-import uvicorn
-from fastapi import WebSocket, WebSocketDisconnect
-from fastapi import FastAPI
-
-
-app = FastAPI()
+from fastapi import WebSocket, WebSocketException
 
 
 class ConnectionManager:
@@ -20,10 +14,7 @@ class ConnectionManager:
 
     async def broadcast(self, message) -> None:
         for ws in self.connections:
-            try:
-                await ws.send_json(message)
-            except Exception:
-                self.disconnect(ws)
+            await ws.send_json(message)
 
 
 manager = ConnectionManager()

@@ -85,15 +85,24 @@ def balance(department_id: uuid.UUID):
         db.commit()
 
 
-async def run_balancing(department_id: uuid.UUID):
+async def run_balancing(affected_deps: list[uuid.UUID]):
     try:
-        await asyncio.to_thread(balance, department_id)
+        for dep_id in affected_deps:
+            await asyncio.to_thread(balance, dep_id)
         await manager.broadcast(
-            {"balance status": "completed"}
+            {
+                "event": "balance",
+                "status": "completed",
+                "affected_departments": list(map(str, affected_deps))
+             }
         )
     except Exception as e:
         await manager.broadcast(
-            {"balance status": f"error {e}"}
+            {
+                "event": "balance",
+                "status": "not_completed",
+                "error_message": str(e)
+            }
         )
 
 

@@ -1,11 +1,26 @@
-import uuid
 import datetime
-from typing import List, Optional
+import uuid
+from typing import Optional
+from dataclasses import dataclass, field
+
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.schemas import StudentCreate, StudentUpdate, StudentResponse, StudentEnroll, StudentTransfer
-from src.repositories import StudentRepository, GroupRepository, DepartmentRepository
+
 from src.models import StudentORM
+from src.repositories import DepartmentRepository, StudentRepository
+from src.schemas import (
+    StudentCreate,
+    StudentEnroll,
+    StudentResponse,
+    StudentTransfer,
+    StudentUpdate,
+)
+
+
+@dataclass
+class MutationResult:
+    response: Optional[StudentResponse] = None
+    affected_deps: list[uuid.UUID] = field(default_factory=list)
 
 
 class StudentService:
@@ -14,7 +29,7 @@ class StudentService:
         self._student_repo = StudentRepository(db=db)
         self._department_repo = DepartmentRepository(db=db)
 
-    async def enroll(self, payload: StudentEnroll) -> StudentResponse:
+    async def enroll(self, payload: StudentEnroll) -> MutationResult:
         department_id = await self._resolve_target_department(
             department_name=payload.department_name
         )
@@ -24,14 +39,22 @@ class StudentService:
         )
         student_orm = await self._student_repo.create(payload=create_schema)
         await self._db.commit()
-        return StudentResponse.model_validate(student_orm)
+        await self._db.refresh(student_orm)
+        response = StudentResponse.model_validate(student_orm)
+        return MutationResult(
+            response=response,
+            affected_deps=[department_id]
+        )
 
-    async def transfer(self, payload: StudentTransfer, student_id: uuid.UUID) -> StudentResponse:
+    async def transfer(self, payload: StudentTransfer, id: uuid.UUID) -> MutationResult:
+        student = await self._get_orm_by_id(id=id)
+        old_department_id = student.department_id
         new_department_id = await self._resolve_target_department(
             department_name=payload.department_name
         )
-        student = await self._get_orm_by_id(id=student_id)
-        updated_student = await self._student_repo.update(
+        if new_department_id == old_department_id:
+            raise ValueError("You can not transfer student to the same department")
+        updated_student_orm = await self._student_repo.update(
             student=student,
             payload=StudentUpdate(
                 department_id=new_department_id,
@@ -40,7 +63,20 @@ class StudentService:
             )
         )
         await self._db.commit()
-        return StudentResponse.model_validate(updated_student)
+        response = StudentResponse.model_validate(updated_student_orm)
+        return MutationResult(
+            response=response,
+            affected_deps=[old_department_id, new_department_id]
+        )
+
+    async def expel(self, id: uuid.UUID) -> MutationResult:
+        student = await self._get_orm_by_id(id=id)
+        department_id = student.department_id
+        await self._student_repo.delete(student=student)
+        await self._db.commit()
+        return MutationResult(
+            affected_deps=[department_id]
+        )
 
     async def _resolve_target_department(self, department_name: str) -> uuid.UUID:
         department_id = await self._department_repo.get_id_by_name(department_name)
@@ -51,17 +87,17 @@ class StudentService:
             raise ValueError(f"No instructors on department {department_name}")
         return department_id
 
-    async def _get_orm_by_id(self, id: uuid.UUID) -> Optional[StudentORM]:
+    async def _get_orm_by_id(self, id: uuid.UUID) -> StudentORM | None:
         student = await self._student_repo.get(id=id)
         if student is None:
             raise ValueError(f"Student with id {id} not found")
         return student
 
-    async def list(self, filters) -> List[Optional[StudentResponse]]:
+    async def list(self) -> list[StudentResponse | None]:
         all_students_orm = await self._student_repo.list()
         return [StudentResponse.model_validate(student) for student in all_students_orm]
 
-    async def update(self, id: uuid.UUID, payload: StudentUpdate) -> Optional[StudentResponse]:
+    async def update(self, id: uuid.UUID, payload: StudentUpdate) -> StudentResponse | None:
         student = await self._student_repo.get(id=id)
         if student is None:
             raise HTTPException(status_code=404, detail=f"Student {id} not found")
