@@ -1,9 +1,11 @@
-import uvicorn
 from contextlib import asynccontextmanager
+
+import uvicorn
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from src.routers.student_router import router as student_router
-from src.core.infrastructure.database import init_db
+
 from src.core.infrastructure.connection_manager import manager
+from src.core.infrastructure.database import init_db
+from src.routers.student_router import router as student_router
 
 
 @asynccontextmanager

@@ -1,15 +1,15 @@
 import uuid
-from typing import TYPE_CHECKING, List
-from sqlalchemy.orm import mapped_column, Mapped, relationship
+from typing import TYPE_CHECKING
+
 from sqlalchemy import ForeignKey
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from src.core.infrastructure.database import BaseModel
-from src.models.utils.annotations import (
-    str_40, birth_date, created_at, photo
-)
+from src.models.utils.annotations import birth_date, created_at, photo, str_40
 
 if TYPE_CHECKING:
-    from .group_orm import GroupORM
     from .department_orm import DepartmentORM
+    from .group_orm import GroupORM
 
 
 class InstructorORM(BaseModel):
@@ -22,7 +22,7 @@ class InstructorORM(BaseModel):
     photo: Mapped[photo]
     department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id"))
 
-    groups: Mapped[List["GroupORM"]] = relationship(
+    groups: Mapped[list["GroupORM"]] = relationship(
         "GroupORM",
         back_populates="instructor"
     )

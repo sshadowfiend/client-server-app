@@ -1,33 +1,38 @@
-from .student_schemas import (
-    StudentCreate, StudentUpdate, StudentResponse, StudentFullResponse, StudentEnroll, StudentTransfer
-)
-from .group_schemas import (
-    GroupCreate, GroupUpdate, GroupResponse, GroupFullResponse
-)
+from .department_schemas import DepartmentFullResponse, DepartmentResponse
+from .group_schemas import GroupCreate, GroupFullResponse, GroupResponse, GroupUpdate
 from .instructor_schemas import (
-    InstructorCreate, InstructorUpdate, InstructorResponse, InstructorFullResponse
+    InstructorCreate,
+    InstructorFullResponse,
+    InstructorResponse,
+    InstructorUpdate,
 )
-from .department_schemas import DepartmentResponse, DepartmentFullResponse
-from .subject_schemas import SubjectResponse, SubjectFullResponse
-
+from .student_schemas import (
+    StudentCreate,
+    StudentEnroll,
+    StudentFullResponse,
+    StudentResponse,
+    StudentTransfer,
+    StudentUpdate,
+)
+from .subject_schemas import SubjectFullResponse, SubjectResponse
 
 __all__ = [
+    "DepartmentFullResponse",
+    "DepartmentResponse",
+    "GroupCreate",
+    "GroupFullResponse",
+    "GroupResponse",
+    "GroupUpdate",
+    "InstructorCreate",
+    "InstructorFullResponse",
+    "InstructorResponse",
+    "InstructorUpdate",
     "StudentCreate",
     "StudentEnroll",
+    "StudentFullResponse",
+    "StudentResponse",
     "StudentTransfer",
     "StudentUpdate",
-    "StudentResponse",
-    "StudentFullResponse",
-    "GroupCreate",
-    "GroupUpdate",
-    "GroupResponse",
-    "GroupFullResponse",
-    "InstructorCreate",
-    "InstructorUpdate",
-    "InstructorResponse",
-    "InstructorFullResponse",
-    "DepartmentResponse",
-    "DepartmentFullResponse",
-    "SubjectResponse",
-    "SubjectFullResponse"
+    "SubjectFullResponse",
+    "SubjectResponse"
 ]

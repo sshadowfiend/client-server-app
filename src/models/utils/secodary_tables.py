@@ -1,6 +1,6 @@
-from sqlalchemy import Column, Table, ForeignKey, Uuid
-from src.core.infrastructure.database import BaseModel
+from sqlalchemy import Column, ForeignKey, Table, Uuid
 
+from src.core.infrastructure.database import BaseModel
 
 subject_student = Table(
     "subject_student",

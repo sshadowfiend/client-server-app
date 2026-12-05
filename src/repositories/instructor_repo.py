@@ -1,11 +1,13 @@
 import uuid
-from typing import TYPE_CHECKING, Optional, List
-from sqlalchemy import select
-from src.models import InstructorORM
+from typing import TYPE_CHECKING
 
+from sqlalchemy import select
+
+from src.models import InstructorORM
 
 if TYPE_CHECKING:
     from sqlalchemy.ext.asyncio import AsyncSession
+
     from src.schemas import InstructorCreate, InstructorUpdate
 
 
@@ -13,10 +15,10 @@ class InstructorRepository:
     def __init__(self, db: "AsyncSession") -> None:
         self._db = db
 
-    async def get(self, id: uuid.UUID) -> Optional[InstructorORM]:
+    async def get(self, id: uuid.UUID) -> InstructorORM | None:
         return await self._db.get(InstructorORM, id)
 
-    async def list(self) -> List[InstructorORM]:
+    async def list(self) -> list[InstructorORM]:
         instructors = await self._db.execute(select(InstructorORM))
         return instructors.scalars().all()
 

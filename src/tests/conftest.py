@@ -1,12 +1,14 @@
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
-from fastapi import Depends
-import pytest
-from typing import AsyncGenerator, Annotated
-from fastapi.testclient import TestClient
-from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
-from src.main import app
-from src.core.config import settings
+from typing import Annotated
 
+import pytest
+from fastapi import Depends
+from fastapi.testclient import TestClient
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+
+from src.core.config import settings
+from src.main import app
 
 engine = create_async_engine(url=settings.TEST_DB_URL)
 

@@ -1,8 +1,9 @@
 import uuid
-from typing import Optional, List
+
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.schemas import GroupUpdate, GroupCreate, GroupResponse
+
 from src.repositories import GroupRepository
+from src.schemas import GroupCreate, GroupResponse, GroupUpdate
 
 
 class GroupService:
@@ -10,13 +11,13 @@ class GroupService:
         self._db = db
         self._repo = GroupRepository(db=db)
 
-    async def get(self, id: uuid.UUID) -> Optional[GroupResponse]:
+    async def get(self, id: uuid.UUID) -> GroupResponse | None:
         group_orm = await self._repo.get(id=id)
         if group_orm is not None:
             return GroupResponse.model_validate(group_orm)
         return None
 
-    async def list(self) -> List[GroupResponse]:
+    async def list(self) -> list[GroupResponse]:
         groups_orm = await self._repo.list()
         return [GroupResponse.model_validate(g) for g in groups_orm]
 
@@ -25,7 +26,7 @@ class GroupService:
         await self._db.commit()
         return GroupResponse.model_validate(group_orm)
 
-    async def update(self, id: uuid.UUID, payload: GroupUpdate) -> Optional[GroupResponse]:
+    async def update(self, id: uuid.UUID, payload: GroupUpdate) -> GroupResponse | None:
         group_orm = await self._repo.get(id=id)
         if group_orm is not None:
             updated_group_orm = await self._repo.update(group_orm, payload=payload)

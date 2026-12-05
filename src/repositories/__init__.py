@@ -1,12 +1,11 @@
-from .student_repo import StudentRepository
+from .department_repo import DepartmentRepository
 from .group_repo import GroupRepository
 from .instructor_repo import InstructorRepository
-from .department_repo import DepartmentRepository
-
+from .student_repo import StudentRepository
 
 __all__ = [
-    "StudentRepository",
+    "DepartmentRepository",
     "GroupRepository",
     "InstructorRepository",
-    "DepartmentRepository"
+    "StudentRepository"
 ]

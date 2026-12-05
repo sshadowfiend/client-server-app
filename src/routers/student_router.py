@@ -1,10 +1,15 @@
 import uuid
-from typing import List
-from fastapi import APIRouter, status, BackgroundTasks
-from src.schemas.student_schemas import StudentResponse, StudentEnroll, StudentUpdate, StudentTransfer
-from src.services.utils.dependencies import StudentServiceDep
-from src.core.infrastructure.balance import run_balancing
 
+from fastapi import APIRouter, BackgroundTasks, status
+
+from src.core.infrastructure.balance import run_balancing
+from src.schemas.student_schemas import (
+    StudentEnroll,
+    StudentResponse,
+    StudentTransfer,
+    StudentUpdate,
+)
+from src.services.utils.dependencies import StudentServiceDep
 
 router = APIRouter(
     prefix="/students",
@@ -12,14 +17,14 @@ router = APIRouter(
 )
 
 
-@router.get("", response_model=List[StudentResponse], status_code=status.HTTP_200_OK)
+@router.get("", response_model=list[StudentResponse], status_code=status.HTTP_200_OK)
 async def get_all(service: StudentServiceDep):
     return await service.list()
 
 
 @router.get("/{id}", response_model=StudentResponse, status_code=status.HTTP_200_OK)
 async def get_by_id(id: uuid.UUID, service: StudentServiceDep):
-    return await service.get_orm_by_id(id=id)
+    return await service.get(id=id)
 
 
 @router.post("", response_model=StudentResponse, status_code=status.HTTP_201_CREATED)
@@ -37,7 +42,7 @@ async def transfer(payload: StudentTransfer, id: uuid.UUID, service: StudentServ
 
 
 @router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete(id: uuid.UUID, service: StudentServiceDep, bg: BackgroundTasks):
+async def expel(id: uuid.UUID, service: StudentServiceDep, bg: BackgroundTasks):
     result = await service.expel(id=id)
     bg.add_task(run_balancing, result.affected_deps)
     return result.response

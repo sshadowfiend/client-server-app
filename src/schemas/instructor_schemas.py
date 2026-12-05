@@ -1,8 +1,7 @@
 import uuid
-from pydantic import Field
-from typing import Annotated, Optional, List, TYPE_CHECKING
-from .human_schemas import HumanBase, HumanUpdate, HumanResponse
+from typing import TYPE_CHECKING, Optional
 
+from .human_schemas import HumanBase, HumanResponse, HumanUpdate
 
 if TYPE_CHECKING:
     from .department_schemas import DepartmentResponse
@@ -10,7 +9,7 @@ if TYPE_CHECKING:
 
 
 class InstructorBase(HumanBase):
-    department_id: Optional[uuid.UUID] = None
+    department_id: uuid.UUID | None = None
 
 
 class InstructorCreate(InstructorBase):
@@ -18,7 +17,7 @@ class InstructorCreate(InstructorBase):
 
 
 class InstructorUpdate(HumanUpdate):
-    department_id: Optional[uuid.UUID] = None
+    department_id: uuid.UUID | None = None
 
 
 class InstructorResponse(HumanResponse, InstructorBase):
@@ -26,5 +25,5 @@ class InstructorResponse(HumanResponse, InstructorBase):
 
 
 class InstructorFullResponse(InstructorResponse):
-    groups: Optional[List["GroupResponse"]] = None
+    groups: list["GroupResponse"] | None = None
     department: Optional["DepartmentResponse"] = None

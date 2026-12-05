@@ -1,20 +1,24 @@
 import uuid
-from typing import List, Optional
-from sqlalchemy import select, exists
-from sqlalchemy.orm import joinedload, selectinload
+
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.schemas.student_schemas import StudentCreate, StudentUpdate, StudentFullResponse
+from sqlalchemy.orm import joinedload
+
 from src.models.student_orm import StudentORM
+from src.schemas.student_schemas import (
+    StudentCreate,
+    StudentUpdate,
+)
 
 
 class StudentRepository:
     def __init__(self, db: AsyncSession) -> None:
         self._db = db
 
-    async def get(self, id: uuid.UUID) -> Optional[StudentORM]:
+    async def get(self, id: uuid.UUID) -> StudentORM | None:
         return await self._db.get(StudentORM, id)
 
-    async def get_with_group(self, id: uuid.UUID) -> Optional[StudentORM]:
+    async def get_with_group(self, id: uuid.UUID) -> StudentORM | None:
         stmt = (
             select(StudentORM)
             .where(StudentORM.id == id)
@@ -26,7 +30,7 @@ class StudentRepository:
     async def get_full(self, id: uuid.UUID) -> StudentORM:
         ...
 
-    async def list(self) -> List[StudentORM]:
+    async def list(self) -> list[StudentORM]:
         students = await self._db.execute(select(StudentORM))
         return students.scalars().all()
 

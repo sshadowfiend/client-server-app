@@ -1,6 +1,5 @@
 import datetime
 import uuid
-from typing import Optional
 from dataclasses import dataclass, field
 
 from fastapi import HTTPException
@@ -19,7 +18,7 @@ from src.schemas import (
 
 @dataclass
 class MutationResult:
-    response: Optional[StudentResponse] = None
+    response: StudentResponse | None = None
     affected_deps: list[uuid.UUID] = field(default_factory=list)
 
 
@@ -77,6 +76,10 @@ class StudentService:
         return MutationResult(
             affected_deps=[department_id]
         )
+
+    async def get(self, id: uuid.UUID) -> StudentResponse:
+        student = await self._get_orm_by_id(id=id)
+        return StudentResponse.model_validate(student)
 
     async def _resolve_target_department(self, department_name: str) -> uuid.UUID:
         department_id = await self._department_repo.get_id_by_name(department_name)

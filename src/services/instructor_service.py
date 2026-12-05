@@ -1,12 +1,12 @@
 import uuid
-from typing import Optional, List
+
 from sqlalchemy.ext.asyncio import AsyncSession
+
 from src.repositories import InstructorRepository
 from src.schemas import (
     InstructorCreate,
-    InstructorUpdate,
     InstructorResponse,
-    InstructorFullResponse
+    InstructorUpdate,
 )
 
 
@@ -15,13 +15,13 @@ class InstructorService:
         self._db = db
         self._repo = InstructorRepository(db=db)
 
-    async def get_by_id(self, id: uuid.UUID) -> Optional[InstructorResponse]:
+    async def get_by_id(self, id: uuid.UUID) -> InstructorResponse | None:
         instructor = await self._repo.get(id=id)
         if instructor is not None:
             return InstructorResponse.model_validate(instructor)
         return None
 
-    async def list(self) -> List[InstructorResponse]:
+    async def list(self) -> list[InstructorResponse]:
         instructors_orm = await self._repo.list()
         return [InstructorResponse.model_validate(i) for i in instructors_orm]
 
@@ -30,7 +30,7 @@ class InstructorService:
         await self._db.commit()
         return InstructorResponse.model_validate(instructor_orm)
 
-    async def update(self, id: uuid.UUID, payload: InstructorUpdate) -> Optional[InstructorResponse]:
+    async def update(self, id: uuid.UUID, payload: InstructorUpdate) -> InstructorResponse | None:
         instructor_orm = await self._repo.get(id=id)
         if instructor_orm is not None:
             updated_instructor_orm = await self._repo.update(instructor_orm, payload=payload)

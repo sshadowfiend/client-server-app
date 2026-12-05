@@ -1,12 +1,14 @@
 import asyncio
 import uuid
 from math import ceil
-from sqlalchemy import create_engine, delete
-from sqlalchemy.orm import sessionmaker, selectinload
-from src.models import DepartmentORM, GroupORM
-from src.core.config import settings
-from .connection_manager import manager
 
+from sqlalchemy import create_engine, delete
+from sqlalchemy.orm import selectinload, sessionmaker
+
+from src.core.config import settings
+from src.models import DepartmentORM, GroupORM
+
+from .connection_manager import manager
 
 sync_engine = create_engine(
     url=settings.SYNC_DB_URL,

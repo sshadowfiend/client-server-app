@@ -1,14 +1,12 @@
 import asyncio
 from logging.config import fileConfig
 
+from alembic import context
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-from alembic import context
-
 from src.core.config import settings
-from src.models import StudentORM, InstructorORM, GroupORM, DepartmentORM, SubjectORM
 from src.core.infrastructure.database.base_model import Base
 
 # this is the Alembic Config object, which provides

@@ -1,8 +1,9 @@
 import uuid
-from pydantic import Field, BaseModel
-from typing import List, Optional, TYPE_CHECKING, Annotated
-from .human_schemas import HumanBase, HumanUpdate, HumanResponse
+from typing import TYPE_CHECKING, Annotated, Optional
 
+from pydantic import BaseModel, Field
+
+from .human_schemas import HumanBase, HumanResponse, HumanUpdate
 
 if TYPE_CHECKING:
     from .group_schemas import GroupResponse
@@ -10,7 +11,7 @@ if TYPE_CHECKING:
 
 
 class StudentBase(HumanBase):
-    group_id: Optional[uuid.UUID] = None
+    group_id: uuid.UUID | None = None
 
 
 class StudentCreate(StudentBase):
@@ -26,8 +27,8 @@ class StudentTransfer(BaseModel):
 
 
 class StudentUpdate(HumanUpdate):
-    group_id: Optional[uuid.UUID] = None
-    department_id: Optional[uuid.UUID] = None
+    group_id: uuid.UUID | None = None
+    department_id: uuid.UUID | None = None
 
 
 class StudentResponse(HumanResponse, StudentBase):
@@ -36,5 +37,5 @@ class StudentResponse(HumanResponse, StudentBase):
 
 class StudentFullResponse(StudentResponse):
     group: Optional["GroupResponse"] = None
-    subjects: Optional[List["SubjectResponse"]] = None
+    subjects: list["SubjectResponse"] | None = None
 

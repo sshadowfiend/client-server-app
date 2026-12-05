@@ -1,15 +1,17 @@
 import uuid
+from typing import TYPE_CHECKING
+
 from sqlalchemy import ForeignKey
-from typing import TYPE_CHECKING, List
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+
 from src.core.infrastructure.database import BaseModel
-from src.models.utils.secodary_tables import subject_student, subject_group
 from src.models.utils.annotations import str_40
+from src.models.utils.secodary_tables import subject_group, subject_student
 
 if TYPE_CHECKING:
     from .department_orm import DepartmentORM
-    from .student_orm import StudentORM
     from .group_orm import GroupORM
+    from .student_orm import StudentORM
 
 
 class SubjectORM(BaseModel):
@@ -23,13 +25,13 @@ class SubjectORM(BaseModel):
         back_populates="subjects"
     )
 
-    students: Mapped[List["StudentORM"]] = relationship(
+    students: Mapped[list["StudentORM"]] = relationship(
         "StudentORM",
         secondary=subject_student,
         back_populates="subjects"
     )
 
-    groups: Mapped[List["GroupORM"]] = relationship(
+    groups: Mapped[list["GroupORM"]] = relationship(
         "GroupORM",
         secondary=subject_group,
         back_populates="subjects"

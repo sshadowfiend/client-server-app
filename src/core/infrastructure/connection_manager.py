@@ -1,4 +1,4 @@
-from fastapi import WebSocket, WebSocketException
+from fastapi import WebSocket
 
 
 class ConnectionManager:

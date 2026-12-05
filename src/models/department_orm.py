@@ -1,13 +1,16 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy.orm import Mapped, relationship
-from typing import TYPE_CHECKING, List
+
 from src.core.infrastructure.database import BaseModel
+
 from .utils.annotations import unique_str_40
 
 if TYPE_CHECKING:
-    from .subject_orm import SubjectORM
-    from .instructor_orm import InstructorORM
     from .group_orm import GroupORM
+    from .instructor_orm import InstructorORM
     from .student_orm import StudentORM
+    from .subject_orm import SubjectORM
 
 
 class DepartmentORM(BaseModel):
@@ -15,22 +18,22 @@ class DepartmentORM(BaseModel):
 
     name: Mapped[unique_str_40]
 
-    subjects: Mapped[List["SubjectORM"]] = relationship(
+    subjects: Mapped[list["SubjectORM"]] = relationship(
         "SubjectORM",
         back_populates="department"
     )
 
-    instructors: Mapped[List["InstructorORM"]] = relationship(
+    instructors: Mapped[list["InstructorORM"]] = relationship(
         "InstructorORM",
         back_populates="department"
     )
 
-    groups: Mapped[List["GroupORM"]] = relationship(
+    groups: Mapped[list["GroupORM"]] = relationship(
         "GroupORM",
         back_populates="department"
     )
 
-    students: Mapped[List["StudentORM"]] = relationship(
+    students: Mapped[list["StudentORM"]] = relationship(
         "StudentORM",
         back_populates="department"
     )

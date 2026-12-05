@@ -1,12 +1,12 @@
 import uuid
-from typing import List, Optional, TYPE_CHECKING
-from pydantic import BaseModel, ConfigDict
+from typing import TYPE_CHECKING
 
+from pydantic import BaseModel, ConfigDict
 
 if TYPE_CHECKING:
     from .department_schemas import DepartmentResponse
-    from .student_schemas import StudentResponse
     from .group_schemas import GroupResponse
+    from .student_schemas import StudentResponse
 
 
 class SubjectResponse(BaseModel):
@@ -20,5 +20,5 @@ class SubjectResponse(BaseModel):
 
 class SubjectFullResponse(SubjectResponse):
     department: "DepartmentResponse"
-    students: Optional[List["StudentResponse"]] = None
-    groups: Optional[List["GroupResponse"]] = None
+    students: list["StudentResponse"] | None = None
+    groups: list["GroupResponse"] | None = None

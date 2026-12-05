@@ -1,7 +1,7 @@
-import pytest
-from httpx import AsyncClient, ASGITransport
-from src.main import app
+from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from src.main import app
 
 
 async def test_student_list(test_db: AsyncSession):
