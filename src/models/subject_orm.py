@@ -18,7 +18,7 @@ class SubjectORM(BaseModel):
     __tablename__ = "subjects"
 
     name: Mapped[str_40]
-    department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id"))
+    department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id", ondelete="CASCADE"))
 
     department: Mapped["DepartmentORM"] = relationship(
         "DepartmentORM",

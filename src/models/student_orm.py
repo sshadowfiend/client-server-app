@@ -24,7 +24,7 @@ class StudentORM(BaseModel):
         ForeignKey("groups.id", ondelete="SET NULL"),
         nullable=True,
     )
-    department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id"), nullable=False)
+    department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id", ondelete="CASCADE"))
 
     group: Mapped["GroupORM"] = relationship(
         "GroupORM",

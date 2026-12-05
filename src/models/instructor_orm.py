@@ -20,7 +20,7 @@ class InstructorORM(BaseModel):
     birth_date: Mapped[birth_date]
     employ_date: Mapped[created_at]
     photo: Mapped[photo]
-    department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id"))
+    department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id", ondelete="CASCADE"))
 
     groups: Mapped[list["GroupORM"]] = relationship(
         "GroupORM",
