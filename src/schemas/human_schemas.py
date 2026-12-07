@@ -10,7 +10,6 @@ class HumanBase(BaseModel):
     first_name: Annotated[str, Field(min_length=2, max_length=30)]
     last_name: Annotated[str, Field(min_length=2, max_length=30)]
     birth_date: datetime.date
-    photo: bytes | None = None
 
     @field_validator("birth_date")
     @classmethod
@@ -26,7 +25,6 @@ class HumanUpdate(HumanBase):
     first_name: Annotated[str | None, Field(min_length=2, max_length=30, default=None)]
     last_name: Annotated[str | None, Field(min_length=2, max_length=30, default=None)]
     birth_date: datetime.date | None = None
-    enroll_date: datetime.date | None = None
 
 
 class HumanResponse(HumanBase):

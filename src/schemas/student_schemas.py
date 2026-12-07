@@ -27,7 +27,6 @@ class StudentTransfer(BaseModel):
 
 
 class StudentUpdate(HumanUpdate):
-    group_id: uuid.UUID | None = None
     department_id: uuid.UUID | None = None
 
 
