@@ -24,13 +24,18 @@ if config.config_file_name is not None:
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
 from src.models import StudentORM, InstructorORM, GroupORM, SubjectORM, DepartmentORM
+from src.models.utils.secodary_tables import subject_group, subject_student
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
 # my_important_option = config.get_main_option("my_important_option")
 # ... etc.
-
+def include_object(object, name, type_, reflected, compare_to):
+    # не трогать association tables
+    if type_ == "table" and name in ("subject_group", "subject_student"):
+        return False
+    return True
 
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode.
@@ -50,7 +55,9 @@ def run_migrations_offline() -> None:
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
-        compare_server_default=True
+        compare_server_default=True,
+        include_object=include_object
+
     )
 
     with context.begin_transaction():
@@ -61,7 +68,8 @@ def do_run_migrations(connection: Connection) -> None:
     context.configure(
         connection=connection,
         target_metadata=target_metadata,
-        compare_server_default=True
+        compare_server_default=True,
+        include_object=include_object
     )
 
     with context.begin_transaction():

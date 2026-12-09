@@ -1,5 +1,5 @@
 import uuid
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, List
 
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -12,6 +12,7 @@ if TYPE_CHECKING:
     from .department_orm import DepartmentORM
     from .group_orm import GroupORM
     from .student_orm import StudentORM
+    from .grade_orm import GradeORM
 
 
 class SubjectORM(BaseModel):
@@ -25,14 +26,19 @@ class SubjectORM(BaseModel):
         back_populates="subjects"
     )
 
-    students: Mapped[list["StudentORM"]] = relationship(
+    students: Mapped[List["StudentORM"]] = relationship(
         "StudentORM",
         secondary=subject_student,
         back_populates="subjects"
     )
 
-    groups: Mapped[list["GroupORM"]] = relationship(
+    groups: Mapped[List["GroupORM"]] = relationship(
         "GroupORM",
         secondary=subject_group,
         back_populates="subjects"
+    )
+
+    grades: Mapped[List["GradeORM"]] = relationship(
+        "GradeORM",
+        back_populates="subject"
     )

@@ -12,10 +12,8 @@ from src.schemas import (
     StudentCreate,
     StudentEnroll,
     StudentResponse,
-    StudentTransfer,
     StudentUpdate,
-    StudentEdit,
-    StudentFilters
+    StudentEdit
 )
 
 
@@ -30,7 +28,6 @@ class StudentService:
         self._db = db
         self._student_repo = StudentRepository(db=db)
         self._department_repo = DepartmentRepository(db=db)
-        self._group_repo = GroupRepository(db=db)
 
     async def enroll(self, payload: StudentEnroll) -> MutationResult:
         await self._check_instructors_count(payload.department_id)
@@ -104,7 +101,7 @@ class StudentService:
         if count_instructors == 0:
             raise ValueError(f"No instructors on department {department_id}")
 
-    async def _get_orm_by_id(self, id: uuid.UUID) -> StudentORM | None:
+    async def _get_orm_by_id(self, id: uuid.UUID) -> StudentORM:
         student = await self._student_repo.get(id=id)
         if student is None:
             raise ValueError(f"Student with id {id} not found")

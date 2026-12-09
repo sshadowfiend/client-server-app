@@ -9,7 +9,7 @@ from src.models.utils.annotations import birth_date, created_at, photo, str_40
 from src.models.utils.secodary_tables import subject_student
 
 if TYPE_CHECKING:
-    from src.models import DepartmentORM, GroupORM, SubjectORM
+    from src.models import DepartmentORM, GroupORM, SubjectORM, GradeORM
 
 
 class StudentORM(BaseModel):
@@ -40,4 +40,8 @@ class StudentORM(BaseModel):
         "SubjectORM",
         secondary=subject_student,
         back_populates="students"
+    )
+    grades: Mapped[List["GradeORM"]] = relationship(
+        "GradeORM",
+        back_populates="student"
     )
