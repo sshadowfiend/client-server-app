@@ -4,7 +4,6 @@ from typing import TYPE_CHECKING, Annotated, Optional
 
 from pydantic import BaseModel, Field, ConfigDict, field_validator
 
-from .human_schemas import HumanBase, HumanResponse, HumanUpdate
 
 if TYPE_CHECKING:
     from .group_schemas import GroupResponse
@@ -36,6 +35,23 @@ class StudentUpdate(BaseModel):
     enroll_date: datetime.date | None = None
     department_id: uuid.UUID | None = None
     group_id: uuid.UUID | None = None
+
+
+class StudentFilters(BaseModel):
+    department_name: str | None = None
+    group_name: str | None = None
+
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "department_name": "ikss",
+                    "group_name": "ikss-1"
+                }
+            ]
+        }
+    )
 
 
 class StudentEnroll(StudentBase):

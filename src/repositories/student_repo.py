@@ -1,8 +1,8 @@
 import uuid
+from typing import List
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import joinedload
 
 from src.models.student_orm import StudentORM
 from src.schemas.student_schemas import (
@@ -18,20 +18,13 @@ class StudentRepository:
     async def get(self, id: uuid.UUID) -> StudentORM | None:
         return await self._db.get(StudentORM, id)
 
-    async def get_with_group(self, id: uuid.UUID) -> StudentORM | None:
-        stmt = (
-            select(StudentORM)
-            .where(StudentORM.id == id)
-            .options(joinedload(StudentORM.group))
-        )
-        student = await self._db.execute(stmt)
-        return student.scalar_one_or_none()
-
-    async def get_full(self, id: uuid.UUID) -> StudentORM:
-        ...
-
-    async def list(self) -> list[StudentORM]:
-        students = await self._db.execute(select(StudentORM))
+    async def list(self, department_id: uuid.UUID | None = None, group_id: uuid.UUID | None = None) -> List[StudentORM]:
+        stmt = select(StudentORM)
+        if department_id is not None:
+            stmt = stmt.where(StudentORM.department_id == department_id)
+        if group_id is not None:
+            stmt = stmt.where(StudentORM.group_id == group_id)
+        students = await self._db.execute(stmt)
         return students.scalars().all()
 
     async def create(self, payload: StudentCreate) -> StudentORM:

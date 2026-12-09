@@ -13,7 +13,8 @@ from .student_schemas import (
     StudentResponse,
     StudentTransfer,
     StudentUpdate,
-    StudentEdit
+    StudentEdit,
+    StudentFilters
 )
 from .subject_schemas import SubjectFullResponse, SubjectResponse
 
@@ -35,6 +36,7 @@ __all__ = [
     "StudentTransfer",
     "StudentUpdate",
     "StudentEdit",
+    "StudentFilters",
     "SubjectFullResponse",
     "SubjectResponse"
 ]

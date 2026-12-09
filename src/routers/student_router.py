@@ -3,13 +3,15 @@ import uuid
 from fastapi import APIRouter, BackgroundTasks, status
 
 from src.core.infrastructure.balance import run_balancing
-from src.schemas.student_schemas import (
+from src.schemas import (
     StudentEnroll,
     StudentResponse,
     StudentTransfer,
-    StudentEdit
+    StudentEdit,
+    StudentFilters
 )
-from src.services.utils.dependencies import StudentServiceDep
+from src.core.dependencies import StudentServiceDep, StudentFiltersDep
+
 
 router = APIRouter(
     prefix="/students",
@@ -18,8 +20,8 @@ router = APIRouter(
 
 
 @router.get("", response_model=list[StudentResponse], status_code=status.HTTP_200_OK)
-async def get_all(service: StudentServiceDep):
-    return await service.list()
+async def get_all(filters: StudentFiltersDep, service: StudentServiceDep):
+    return await service.list(filters=filters)
 
 
 @router.get("/{id}", response_model=StudentResponse, status_code=status.HTTP_200_OK)

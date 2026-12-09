@@ -1,4 +1,5 @@
 import uuid
+from typing import List
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -11,11 +12,6 @@ class DepartmentRepository:
     def __init__(self, db: AsyncSession) -> None:
         self._db = db
 
-    async def exists(self, id: uuid.UUID) -> bool:
-        stmt = select(DepartmentORM).where(DepartmentORM.id == id)
-        query_result = await self._db.execute(stmt)
-        return bool(query_result.scalar_one_or_none())
-
     async def get_id_by_name(self, name) -> uuid.UUID | None:
         stmt = (
             select(DepartmentORM.id).
@@ -25,15 +21,6 @@ class DepartmentRepository:
         department_id = query_result.scalar_one_or_none()
         return department_id
 
-    async def get_with_instructors(self, id: uuid.UUID) -> DepartmentORM | None:
-        stmt = (
-            select(DepartmentORM).
-            where(DepartmentORM.id == id).
-            options(selectinload(DepartmentORM.instructors))
-        )
-        query_result = await self._db.execute(stmt)
-        return query_result.scalar_one_or_none()
-
     async def count_instructors(self, id: uuid.UUID) -> int:
         stmt = (
             select(func.count(InstructorORM.id))
@@ -42,14 +29,6 @@ class DepartmentRepository:
         result = await self._db.execute(stmt)
         return result.scalar_one()
 
-    async def get_data_for_balance(self, id: uuid.UUID) -> DepartmentORM | None:
-        stmt = (
-            select(DepartmentORM).
-            where(DepartmentORM.id == id).
-            options(
-                selectinload(DepartmentORM.instructors),
-                selectinload(DepartmentORM.students)
-            )
-        )
-        query_result = await self._db.execute(stmt)
-        return query_result.scalar_one_or_none()
+    async def list(self) -> List[DepartmentORM]:
+        departments = await self._db.execute(select(DepartmentORM))
+        return departments.all()
