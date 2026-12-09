@@ -1,6 +1,6 @@
 import datetime
 import uuid
-from typing import Annotated
+from typing import Annotated, Optional
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -25,6 +25,7 @@ class HumanUpdate(HumanBase):
     first_name: Annotated[str | None, Field(min_length=2, max_length=30, default=None)]
     last_name: Annotated[str | None, Field(min_length=2, max_length=30, default=None)]
     birth_date: datetime.date | None = None
+    enroll_date: Optional[datetime.date] = None
 
 
 class HumanResponse(HumanBase):

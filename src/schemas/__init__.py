@@ -9,10 +9,11 @@ from .instructor_schemas import (
 from .student_schemas import (
     StudentCreate,
     StudentEnroll,
-    StudentFullResponse,
+    #StudentFullResponse,
     StudentResponse,
     StudentTransfer,
     StudentUpdate,
+    StudentEdit
 )
 from .subject_schemas import SubjectFullResponse, SubjectResponse
 
@@ -29,10 +30,11 @@ __all__ = [
     "InstructorUpdate",
     "StudentCreate",
     "StudentEnroll",
-    "StudentFullResponse",
+    #"StudentFullResponse",
     "StudentResponse",
     "StudentTransfer",
     "StudentUpdate",
+    "StudentEdit",
     "SubjectFullResponse",
     "SubjectResponse"
 ]

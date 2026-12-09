@@ -22,7 +22,7 @@ class StudentORM(BaseModel):
 
     group_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("groups.id", ondelete="SET NULL"),
-        nullable=True,
+        nullable=True
     )
     department_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("departments.id", ondelete="CASCADE")

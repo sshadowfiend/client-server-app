@@ -15,6 +15,9 @@ class InstructorService:
         self._db = db
         self._repo = InstructorRepository(db=db)
 
+    async def employ(self):
+        ...
+
     async def get_by_id(self, id: uuid.UUID) -> InstructorResponse | None:
         instructor = await self._repo.get(id=id)
         if instructor is not None:

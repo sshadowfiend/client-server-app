@@ -13,6 +13,7 @@ from src.schemas import (
     StudentResponse,
     StudentTransfer,
     StudentUpdate,
+    StudentEdit
 )
 
 
@@ -33,7 +34,7 @@ class StudentService:
             department_name=payload.department_name
         )
         create_schema = StudentCreate(
-            **payload.model_dump(exclude={"department_name", "group_id"}),
+            **payload.model_dump(exclude={"department_name"}),
             department_id=department_id
         )
         student_orm = await self._student_repo.create(payload=create_schema)
@@ -46,15 +47,15 @@ class StudentService:
         )
 
     async def transfer(self, payload: StudentTransfer, id: uuid.UUID) -> MutationResult:
-        student = await self._get_orm_by_id(id=id)
-        old_department_id = student.department_id
+        student_orm = await self._get_orm_by_id(id=id)
+        old_department_id = student_orm.department_id
         new_department_id = await self._resolve_target_department(
             department_name=payload.department_name
         )
         if new_department_id == old_department_id:
             raise ValueError("You can not transfer student to the same department")
         updated_student_orm = await self._student_repo.update(
-            student=student,
+            student=student_orm,
             payload=StudentUpdate(
                 department_id=new_department_id,
                 group_id=None,
@@ -69,17 +70,27 @@ class StudentService:
         )
 
     async def expel(self, id: uuid.UUID) -> MutationResult:
-        student = await self._get_orm_by_id(id=id)
-        department_id = student.department_id
-        await self._student_repo.delete(student=student)
+        student_orm = await self._get_orm_by_id(id=id)
+        department_id = student_orm.department_id
+        await self._student_repo.delete(student=student_orm)
         await self._db.commit()
         return MutationResult(
             affected_deps=[department_id]
         )
 
     async def get(self, id: uuid.UUID) -> StudentResponse:
-        student = await self._get_orm_by_id(id=id)
-        return StudentResponse.model_validate(student)
+        student_orm = await self._get_orm_by_id(id=id)
+        return StudentResponse.model_validate(student_orm)
+
+    async def edit(self, id: uuid.UUID, payload: StudentEdit) -> StudentResponse:
+        student_orm = await self._get_orm_by_id(id=id)
+        update_schema = StudentUpdate(**payload.model_dump(exclude_unset=True))
+        updated_student_orm = await self._student_repo.update(
+            student=student_orm,
+            payload=update_schema
+        )
+        await self._db.commit()
+        return StudentResponse.model_validate(updated_student_orm)
 
     async def _resolve_target_department(self, department_name: str) -> uuid.UUID:
         department_id = await self._department_repo.get_id_by_name(department_name)
@@ -99,19 +110,3 @@ class StudentService:
     async def list(self) -> list[StudentResponse | None]:
         all_students_orm = await self._student_repo.list()
         return [StudentResponse.model_validate(student) for student in all_students_orm]
-
-    async def update(self, id: uuid.UUID, payload: StudentUpdate) -> StudentResponse | None:
-        student = await self._student_repo.get(id=id)
-        if student is None:
-            raise HTTPException(status_code=404, detail=f"Student {id} not found")
-        await self._student_repo.update(student, payload)
-        await self._db.commit()
-        return StudentResponse.model_validate(student)
-
-    async def delete(self, id: uuid.UUID) -> None:
-        student = await self._student_repo.get(id=id)
-        if student is None:
-            raise HTTPException(status_code=404, detail=f"Student {id} not found")
-        await self._student_repo.delete(student)
-        await self._db.commit()
-

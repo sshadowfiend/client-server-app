@@ -7,7 +7,7 @@ from src.schemas.student_schemas import (
     StudentEnroll,
     StudentResponse,
     StudentTransfer,
-    StudentUpdate,
+    StudentEdit
 )
 from src.services.utils.dependencies import StudentServiceDep
 
@@ -49,5 +49,5 @@ async def expel(id: uuid.UUID, service: StudentServiceDep, bg: BackgroundTasks):
 
 
 @router.patch("/{id}", response_model=StudentResponse, status_code=status.HTTP_202_ACCEPTED)
-async def update(payload: StudentUpdate, id: uuid.UUID, service: StudentServiceDep):
-    return await service.update(payload=payload, id=id)
+async def edit(payload: StudentEdit, id: uuid.UUID, service: StudentServiceDep):
+    return await service.edit(payload=payload, id=id)

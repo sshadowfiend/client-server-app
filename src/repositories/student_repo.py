@@ -7,7 +7,7 @@ from sqlalchemy.orm import joinedload
 from src.models.student_orm import StudentORM
 from src.schemas.student_schemas import (
     StudentCreate,
-    StudentUpdate,
+    StudentUpdate
 )
 
 
