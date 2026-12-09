@@ -54,8 +54,7 @@ class StudentFilters(BaseModel):
     )
 
 
-class StudentEnroll(StudentBase):
-    department_name: Annotated[str, Field(min_length=2, max_length=30)]
+class StudentEnroll(StudentCreate):
 
     model_config = ConfigDict(
         extra="forbid",
@@ -65,7 +64,7 @@ class StudentEnroll(StudentBase):
                     "first_name": "FirstName",
                     "last_name": "LastName",
                     "birth_date": "2005-04-06",
-                    "department_name": "ikss",
+                    "department_id": "18249ab3-30a9-4852-b533-2e89f080ff88",
                 }
             ]
         }
