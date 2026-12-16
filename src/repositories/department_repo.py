@@ -1,11 +1,9 @@
 import uuid
-from typing import List
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.orm import selectinload
 
-from src.models import DepartmentORM, InstructorORM
+from src.models import DepartmentORM, InstructorORM, StudentORM
 
 
 class DepartmentRepository:
@@ -29,6 +27,14 @@ class DepartmentRepository:
         result = await self._db.execute(stmt)
         return result.scalar_one()
 
-    async def list(self) -> List[DepartmentORM]:
+    async def count_students(self, id: uuid.UUID) -> int:
+        stmt = (
+            select(func.count(StudentORM.id))
+            .where(StudentORM.department_id == id)
+        )
+        result = await self._db.execute(stmt)
+        return result.scalar_one()
+
+    async def list(self) -> list[DepartmentORM]:
         departments = await self._db.execute(select(DepartmentORM))
         return departments.all()

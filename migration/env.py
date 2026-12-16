@@ -8,6 +8,10 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from src.core.config import settings
 from src.core.infrastructure.database.base_model import Base
+from src.models import (
+    StudentORM, InstructorORM, GroupORM, DepartmentORM, SubjectORM, GradeORM
+)
+
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -23,8 +27,6 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
-from src.models import StudentORM, InstructorORM, GroupORM, SubjectORM, DepartmentORM
-from src.models.utils.secodary_tables import subject_group, subject_student
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,

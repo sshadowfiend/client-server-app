@@ -2,8 +2,9 @@ from typing import Annotated
 
 from fastapi import Depends
 
-from .session import SessionDep
 from src.services.instructor_service import InstructorService
+
+from .session import SessionDep
 
 
 async def get_instructor_service(db: SessionDep) -> InstructorService:

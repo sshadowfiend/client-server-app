@@ -1,5 +1,5 @@
 import uuid
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, List
 
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -19,10 +19,13 @@ class GroupORM(BaseModel):
     __tablename__ = "groups"
 
     name: Mapped[unique_str_40]
-    instructor_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("instructors.id"))
+    instructor_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("instructors.id", ondelete="SET NULL"),
+        nullable=True
+    )
     department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id", ondelete="CASCADE"))
 
-    students: Mapped[list["StudentORM"]] = relationship(
+    students: Mapped[List["StudentORM"]] = relationship(
         "StudentORM",
         back_populates="group"
     )
@@ -37,7 +40,7 @@ class GroupORM(BaseModel):
         back_populates="groups"
     )
 
-    subjects: Mapped[list["SubjectORM"]] = relationship(
+    subjects: Mapped[List["SubjectORM"]] = relationship(
         "SubjectORM",
         secondary=subject_group,
         back_populates="groups"

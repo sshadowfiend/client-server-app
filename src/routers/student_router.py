@@ -1,17 +1,14 @@
 import uuid
 
-from typing import List
-
 from fastapi import APIRouter, BackgroundTasks, status
 
+from src.core.dependencies import StudentServiceDep
 from src.core.infrastructure.balance import run_balancing
 from src.schemas import (
+    StudentEdit,
     StudentEnroll,
     StudentResponse,
-    StudentEdit,
 )
-from src.core.dependencies import StudentServiceDep
-
 
 router = APIRouter(
     prefix="/students",
@@ -19,7 +16,7 @@ router = APIRouter(
 )
 
 
-@router.get("", response_model=List[StudentResponse], status_code=status.HTTP_200_OK)
+@router.get("", response_model=list[StudentResponse], status_code=status.HTTP_200_OK)
 async def get_all(
         service: StudentServiceDep,
         department_id: uuid.UUID | None = None,

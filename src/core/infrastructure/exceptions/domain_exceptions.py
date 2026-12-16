@@ -13,7 +13,7 @@ class StudentNotFound(DomainError):
 
 class SameDepartmentTransfer(DomainError):
     status_code = 409
-    detail = "You can't transfer student to the same department"
+    detail = "Can't transfer to the same department"
 
 
 class InstructorsAbsent(DomainError):
@@ -24,3 +24,8 @@ class InstructorsAbsent(DomainError):
 class InstructorNotFound(DomainError):
     status_code = 404
     detail = "Instructor not found"
+
+
+class LastInstructor(DomainError):
+    status_code = 409
+    detail = "Can't transfer or delete last instructor"

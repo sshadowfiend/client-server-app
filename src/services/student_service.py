@@ -1,25 +1,24 @@
 import datetime
 import uuid
-from typing import List
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .utils import MutationResult
-
+from src.core.infrastructure.exceptions.domain_exceptions import (
+    InstructorsAbsent,
+    SameDepartmentTransfer,
+    StudentNotFound,
+)
 from src.models import StudentORM
 from src.repositories import DepartmentRepository, StudentRepository
-from src.core.infrastructure.exceptions.domain_exceptions import (
-    StudentNotFound,
-    SameDepartmentTransfer,
-    InstructorsAbsent
-)
 from src.schemas import (
     StudentCreate,
+    StudentEdit,
     StudentEnroll,
     StudentResponse,
     StudentUpdate,
-    StudentEdit
 )
+
+from .utils import MutationResult
 
 
 class StudentService:
@@ -67,6 +66,7 @@ class StudentService:
         await self._student_repo.delete(student=student_orm)
         await self._db.commit()
         return MutationResult(
+            response=None,
             affected_deps=[department_id]
         )
 
@@ -78,7 +78,7 @@ class StudentService:
             self,
             department_id: uuid.UUID | None = None,
             group_id: uuid.UUID | None = None
-    ) -> List[StudentResponse]:
+    ) -> list[StudentResponse]:
         students_orm = await self._student_repo.list(
             department_id=department_id,
             group_id=group_id

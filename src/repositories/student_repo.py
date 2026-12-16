@@ -1,14 +1,10 @@
 import uuid
-from typing import List
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.models.student_orm import StudentORM
-from src.schemas.student_schemas import (
-    StudentCreate,
-    StudentUpdate
-)
+from src.schemas.student_schemas import StudentCreate, StudentUpdate
 
 
 class StudentRepository:
@@ -18,7 +14,7 @@ class StudentRepository:
     async def get(self, id: uuid.UUID) -> StudentORM | None:
         return await self._db.get(StudentORM, id)
 
-    async def list(self, department_id: uuid.UUID | None = None, group_id: uuid.UUID | None = None) -> List[StudentORM]:
+    async def list(self, department_id: uuid.UUID | None = None, group_id: uuid.UUID | None = None) -> list[StudentORM]:
         stmt = select(StudentORM)
         if department_id is not None:
             stmt = stmt.where(StudentORM.department_id == department_id)

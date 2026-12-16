@@ -1,10 +1,11 @@
 import uuid
 from typing import TYPE_CHECKING
+
+from sqlalchemy import ForeignKey, Integer
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import Integer, ForeignKey
+
 from src.core.infrastructure.database import BaseModel
 from src.models.utils.grades_enum import GradeValue
-
 
 if TYPE_CHECKING:
     from src.models import StudentORM, SubjectORM

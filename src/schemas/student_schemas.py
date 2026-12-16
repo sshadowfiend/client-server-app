@@ -1,31 +1,22 @@
-import uuid
 import datetime
-from typing import TYPE_CHECKING, Annotated, Optional
+import uuid
+from typing import Annotated
 
-from pydantic import BaseModel, Field, ConfigDict, field_validator
+from pydantic import BaseModel, ConfigDict, Field
 
-
-if TYPE_CHECKING:
-    from .group_schemas import GroupResponse
-    from .subject_schemas import SubjectResponse
+from .utils.human_schemas import HumanBase, HumanCreate, HumanEdit
 
 
-class StudentBase(BaseModel):
-    first_name: Annotated[str, Field(min_length=2, max_length=30)]
-    last_name: Annotated[str, Field(min_length=2, max_length=30)]
-    birth_date: datetime.date
-
-    @field_validator("birth_date")
-    @classmethod
-    def validate_birth_date(cls, value: datetime.date) -> datetime.date:
-        current_date = datetime.date.today()
-        if value.year < 1900 or value > current_date:
-            raise ValueError("Incorrect date")
-        return value
+class StudentBase(HumanBase):
+    ...
 
 
-class StudentCreate(StudentBase):
-    department_id: uuid.UUID
+class StudentCreate(HumanCreate):
+    ...
+
+
+class StudentEdit(HumanEdit):
+    ...
 
 
 class StudentUpdate(BaseModel):
@@ -37,9 +28,13 @@ class StudentUpdate(BaseModel):
     group_id: uuid.UUID | None = None
 
 
-class StudentFilters(BaseModel):
-    department_name: str | None = None
-    group_name: str | None = None
+class StudentResponse(StudentBase):
+    id: uuid.UUID
+    department_id: uuid.UUID
+    group_id: uuid.UUID | None = None
+    enroll_date: datetime.date
+
+    model_config = ConfigDict(from_attributes=True)
 
 
 class StudentEnroll(StudentCreate):
@@ -57,56 +52,3 @@ class StudentEnroll(StudentCreate):
             ]
         }
     )
-
-
-class StudentEdit(BaseModel):
-    first_name: Annotated[str | None, Field(min_length=2, max_length=30, default=None)]
-    last_name: Annotated[str | None, Field(min_length=2, max_length=30, default=None)]
-    birth_date: datetime.date | None = None
-
-    @field_validator("birth_date")
-    @classmethod
-    def validate_birth_date(cls, value: datetime.date | None) -> datetime.date | None:
-        if value is None:
-            return None
-        current_date = datetime.date.today()
-        if value.year < 1900 or value > current_date:
-            raise ValueError("Incorrect date")
-        return value
-
-    model_config = ConfigDict(
-        extra="forbid",
-        json_schema_extra={
-            "examples": [
-                {
-                    "first_name": "NewFirstName",
-                    "last_name": "NewLastName",
-                    "birth_date": "2006-04-06"
-                }
-            ]
-        }
-    )
-
-
-class StudentTransfer(BaseModel):
-    department_name: Annotated[str, Field(min_length=2, max_length=30)]
-
-    model_config = ConfigDict(
-        extra="forbid",
-        json_schema_extra={
-            "examples": [
-                {
-                    "department_name": "ikss"
-                }
-            ]
-        }
-    )
-
-
-class StudentResponse(StudentBase):
-    id: uuid.UUID
-    department_id: uuid.UUID
-    group_id: uuid.UUID | None = None
-    enroll_date: datetime.date
-
-    model_config = ConfigDict(from_attributes=True)

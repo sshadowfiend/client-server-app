@@ -1,5 +1,7 @@
 import asyncio
+
 from sqlalchemy import select
+
 from src.core.infrastructure.database.session import SessionLocal
 from src.models import DepartmentORM, SubjectORM
 
@@ -37,7 +39,7 @@ async def seed():
                 .where(SubjectORM.name == sub["name"])
             )
             if not exists:
-                department_id = [dep["id"] for dep in departments if dep["name"] == sub["department_name"]][0]
+                department_id = next(dep["id"] for dep in departments if dep["name"] == sub["department_name"])
                 subject_orm = SubjectORM(
                     name=sub["name"],
                     department_id=department_id

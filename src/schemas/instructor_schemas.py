@@ -1,26 +1,22 @@
 import datetime
 import uuid
-from typing import TYPE_CHECKING, Optional, Annotated
+from typing import Annotated
 
-from pydantic import BaseModel, field_validator, Field, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
-
-class InstructorBase(BaseModel):
-    first_name: Annotated[str, Field(min_length=2, max_length=30)]
-    last_name: Annotated[str, Field(min_length=2, max_length=30)]
-    birth_date: datetime.date
-
-    @field_validator("birth_date")
-    @classmethod
-    def validate_birth_date(cls, value: datetime.date) -> datetime.date:
-        current_date = datetime.date.today()
-        if value.year < 1900 or value > current_date:
-            raise ValueError("Incorrect date")
-        return value
+from .utils.human_schemas import HumanBase, HumanCreate, HumanEdit
 
 
-class InstructorCreate(InstructorBase):
-    department_id: uuid.UUID
+class InstructorBase(HumanBase):
+    ...
+
+
+class InstructorCreate(HumanCreate):
+    ...
+
+
+class InstructorEdit(HumanEdit):
+    ...
 
 
 class InstructorUpdate(BaseModel):
@@ -29,6 +25,14 @@ class InstructorUpdate(BaseModel):
     birth_date: datetime.date | None = None
     employ_date: datetime.date | None = None
     department_id: uuid.UUID | None = None
+
+
+class InstructorResponse(InstructorBase):
+    id: uuid.UUID
+    employ_date: datetime.date
+    department_id: uuid.UUID
+
+    model_config = ConfigDict(from_attributes=True)
 
 
 class InstructorEmploy(InstructorCreate):
@@ -46,12 +50,3 @@ class InstructorEmploy(InstructorCreate):
             ]
         }
     )
-
-
-class InstructorResponse(InstructorBase):
-    id: uuid.UUID
-    employ_date: datetime.date
-    department_id: uuid.UUID
-
-    model_config = ConfigDict(from_attributes=True)
-
