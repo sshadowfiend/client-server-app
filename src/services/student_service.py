@@ -7,7 +7,8 @@ from typing import List
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.models import StudentORM
-from src.repositories import DepartmentRepository, StudentRepository, GroupRepository
+from src.repositories import DepartmentRepository, StudentRepository
+from src.core.infrastructure.exceptions.domain_exceptions import StudentNotFound
 from src.schemas import (
     StudentCreate,
     StudentEnroll,
@@ -104,5 +105,6 @@ class StudentService:
     async def _get_orm_by_id(self, id: uuid.UUID) -> StudentORM:
         student = await self._student_repo.get(id=id)
         if student is None:
-            raise ValueError(f"Student with id {id} not found")
+            raise StudentNotFound(f"Student with id {id} not found")
+            #raise ValueError(f"Student with id {id} not found")
         return student
