@@ -41,18 +41,6 @@ class StudentFilters(BaseModel):
     department_name: str | None = None
     group_name: str | None = None
 
-    model_config = ConfigDict(
-        extra="forbid",
-        json_schema_extra={
-            "examples": [
-                {
-                    "department_name": "ikss",
-                    "group_name": "ikss-1"
-                }
-            ]
-        }
-    )
-
 
 class StudentEnroll(StudentCreate):
 
@@ -61,8 +49,8 @@ class StudentEnroll(StudentCreate):
         json_schema_extra={
             "examples": [
                 {
-                    "first_name": "FirstName",
-                    "last_name": "LastName",
+                    "first_name": "Student_first_name",
+                    "last_name": "Student_last_name",
                     "birth_date": "2005-04-06",
                     "department_id": "18249ab3-30a9-4852-b533-2e89f080ff88",
                 }
@@ -122,10 +110,3 @@ class StudentResponse(StudentBase):
     enroll_date: datetime.date
 
     model_config = ConfigDict(from_attributes=True)
-
-
-
-'''class StudentFullResponse(StudentResponse):
-    group: Optional["GroupResponse"] = None
-    subjects: list["SubjectResponse"] | None = None'''
-

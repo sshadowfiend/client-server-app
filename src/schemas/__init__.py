@@ -2,14 +2,13 @@ from .department_schemas import DepartmentFullResponse, DepartmentResponse
 from .group_schemas import GroupCreate, GroupFullResponse, GroupResponse, GroupUpdate
 from .instructor_schemas import (
     InstructorCreate,
-    InstructorFullResponse,
     InstructorResponse,
     InstructorUpdate,
+    InstructorEmploy
 )
 from .student_schemas import (
     StudentCreate,
     StudentEnroll,
-    #StudentFullResponse,
     StudentResponse,
     StudentTransfer,
     StudentUpdate,
@@ -26,12 +25,11 @@ __all__ = [
     "GroupResponse",
     "GroupUpdate",
     "InstructorCreate",
-    "InstructorFullResponse",
     "InstructorResponse",
     "InstructorUpdate",
+    "InstructorEmploy"
     "StudentCreate",
     "StudentEnroll",
-    #"StudentFullResponse",
     "StudentResponse",
     "StudentTransfer",
     "StudentUpdate",
