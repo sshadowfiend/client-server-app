@@ -1,12 +1,22 @@
 class DomainError(Exception):
-    status_code: int = 400
+    status_code: int
     detail: str
-    def __init__(self, message: str):
-            self.detail = message
+
+    def __init__(self, message: str | None = None) -> None:
+        self.message = message
 
 
 class StudentNotFound(DomainError):
     status_code = 404
+    detail = "Student not found"
 
 
+class SameDepartmentTransfer(DomainError):
+    status_code = 409
+    detail = "You can't transfer student to the same department"
+
+
+class InstructorsAbsent(DomainError):
+    status_code = 409
+    detail = "No instructors on department"
 

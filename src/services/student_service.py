@@ -3,12 +3,15 @@ import uuid
 from dataclasses import dataclass, field
 from typing import List
 
-
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.models import StudentORM
 from src.repositories import DepartmentRepository, StudentRepository
-from src.core.infrastructure.exceptions.domain_exceptions import StudentNotFound
+from src.core.infrastructure.exceptions.domain_exceptions import (
+    StudentNotFound,
+    SameDepartmentTransfer,
+    InstructorsAbsent
+)
 from src.schemas import (
     StudentCreate,
     StudentEnroll,
@@ -45,9 +48,9 @@ class StudentService:
     async def transfer(self, id: uuid.UUID, new_department_id: uuid.UUID) -> MutationResult:
         student_orm = await self._get_orm_by_id(id=id)
         old_department_id = student_orm.department_id
-        await self._check_instructors_count(new_department_id)
         if new_department_id == old_department_id:
-            raise ValueError("You can not transfer student to the same department")
+            raise SameDepartmentTransfer()
+        await self._check_instructors_count(new_department_id)
         updated_student_orm = await self._student_repo.update(
             student=student_orm,
             payload=StudentUpdate(
@@ -100,11 +103,10 @@ class StudentService:
     async def _check_instructors_count(self, department_id: uuid.UUID) -> None:
         count_instructors = await self._department_repo.count_instructors(department_id)
         if count_instructors == 0:
-            raise ValueError(f"No instructors on department {department_id}")
+            raise InstructorsAbsent()
 
     async def _get_orm_by_id(self, id: uuid.UUID) -> StudentORM:
         student = await self._student_repo.get(id=id)
         if student is None:
-            raise StudentNotFound(f"Student with id {id} not found")
-            #raise ValueError(f"Student with id {id} not found")
+            raise StudentNotFound()
         return student

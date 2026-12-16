@@ -23,7 +23,8 @@ async def domain_error_handler(request: Request, exc: DomainError) -> JSONRespon
         status_code=exc.status_code,
         content={
             "error": str(exc.status_code),
-            "message": str(exc)
+            "detail": str(exc.detail),
+            "message": str(exc.message)
         },
     )
 
