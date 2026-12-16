@@ -1,12 +1,20 @@
 import uuid
 
+from typing import List
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from .utils import MutationResult
+
+from src.core.infrastructure.exceptions.domain_exceptions import InstructorNotFound
+
 from src.repositories import InstructorRepository
+from src.models import InstructorORM
 from src.schemas import (
     InstructorCreate,
     InstructorResponse,
     InstructorUpdate,
+    InstructorEmploy
 )
 
 
@@ -15,34 +23,35 @@ class InstructorService:
         self._db = db
         self._repo = InstructorRepository(db=db)
 
-    async def employ(self):
+    async def employ(self, payload: InstructorEmploy) -> MutationResult[InstructorResponse]:
+        create_schema = InstructorCreate(**payload.model_dump())
+        instructor_orm = await self._repo.create(payload=create_schema)
+        await self._db.commit()
+        await self._db.refresh(instructor_orm)
+        response = InstructorResponse.model_validate(instructor_orm)
+        return MutationResult(
+            response=response,
+            affected_deps=[payload.department_id]
+        )
+
+    async def transfer(self):
         ...
 
-    async def get_by_id(self, id: uuid.UUID) -> InstructorResponse | None:
-        instructor = await self._repo.get(id=id)
-        if instructor is not None:
-            return InstructorResponse.model_validate(instructor)
-        return None
+    async def hire(self):
+        ...
 
-    async def list(self) -> list[InstructorResponse]:
+    async def get(self):
+        ...
+
+    async def list(self) -> List[InstructorResponse]:
         instructors_orm = await self._repo.list()
         return [InstructorResponse.model_validate(i) for i in instructors_orm]
 
-    async def create(self, payload: InstructorCreate) -> InstructorResponse:
-        instructor_orm = await self._repo.create(payload=payload)
-        await self._db.commit()
-        return InstructorResponse.model_validate(instructor_orm)
+    async def edit(self):
+        ...
 
-    async def update(self, id: uuid.UUID, payload: InstructorUpdate) -> InstructorResponse | None:
+    async def _get_orm_by_id(self, id: uuid.UUID) -> InstructorORM:
         instructor_orm = await self._repo.get(id=id)
-        if instructor_orm is not None:
-            updated_instructor_orm = await self._repo.update(instructor_orm, payload=payload)
-            await self._db.commit()
-            return InstructorResponse.model_validate(updated_instructor_orm)
-        return None
-
-    async def delete(self, id: uuid.UUID) -> None:
-        instructor_orm = await self._repo.get(id=id)
-        if instructor_orm is not None:
-            await self._repo.delete(instructor_orm)
-            await self._db.commit()
+        if instructor_orm is None:
+            raise InstructorNotFound()
+        return instructor_orm

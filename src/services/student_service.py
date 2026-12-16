@@ -1,9 +1,10 @@
 import datetime
 import uuid
-from dataclasses import dataclass, field
 from typing import List
 
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from .utils import MutationResult
 
 from src.models import StudentORM
 from src.repositories import DepartmentRepository, StudentRepository
@@ -21,19 +22,13 @@ from src.schemas import (
 )
 
 
-@dataclass
-class MutationResult:
-    response: StudentResponse | None = None
-    affected_deps: list[uuid.UUID] = field(default_factory=list)
-
-
 class StudentService:
     def __init__(self, db: AsyncSession) -> None:
         self._db = db
         self._student_repo = StudentRepository(db=db)
         self._department_repo = DepartmentRepository(db=db)
 
-    async def enroll(self, payload: StudentEnroll) -> MutationResult:
+    async def enroll(self, payload: StudentEnroll) -> MutationResult[StudentResponse]:
         await self._check_instructors_count(payload.department_id)
         create_schema = StudentCreate(**payload.model_dump())
         student_orm = await self._student_repo.create(payload=create_schema)
@@ -45,7 +40,7 @@ class StudentService:
             affected_deps=[payload.department_id]
         )
 
-    async def transfer(self, id: uuid.UUID, new_department_id: uuid.UUID) -> MutationResult:
+    async def transfer(self, id: uuid.UUID, new_department_id: uuid.UUID) -> MutationResult[StudentResponse]:
         student_orm = await self._get_orm_by_id(id=id)
         old_department_id = student_orm.department_id
         if new_department_id == old_department_id:
@@ -66,7 +61,7 @@ class StudentService:
             affected_deps=[old_department_id, new_department_id]
         )
 
-    async def expel(self, id: uuid.UUID) -> MutationResult:
+    async def expel(self, id: uuid.UUID) -> MutationResult[StudentResponse]:
         student_orm = await self._get_orm_by_id(id=id)
         department_id = student_orm.department_id
         await self._student_repo.delete(student=student_orm)
@@ -106,7 +101,7 @@ class StudentService:
             raise InstructorsAbsent()
 
     async def _get_orm_by_id(self, id: uuid.UUID) -> StudentORM:
-        student = await self._student_repo.get(id=id)
-        if student is None:
+        student_orm = await self._student_repo.get(id=id)
+        if student_orm is None:
             raise StudentNotFound()
-        return student
+        return student_orm

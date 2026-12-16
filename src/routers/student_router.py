@@ -8,11 +8,9 @@ from src.core.infrastructure.balance import run_balancing
 from src.schemas import (
     StudentEnroll,
     StudentResponse,
-    StudentTransfer,
     StudentEdit,
-    StudentFilters
 )
-from src.core.dependencies import StudentServiceDep, StudentFiltersDep
+from src.core.dependencies import StudentServiceDep
 
 
 router = APIRouter(

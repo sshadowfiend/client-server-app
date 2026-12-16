@@ -20,3 +20,7 @@ class InstructorsAbsent(DomainError):
     status_code = 409
     detail = "No instructors on department"
 
+
+class InstructorNotFound(DomainError):
+    status_code = 404
+    detail = "Instructor not found"

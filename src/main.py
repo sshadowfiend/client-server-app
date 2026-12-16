@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 from src.core.infrastructure.connection_manager import manager
 from src.core.infrastructure.database import init_db
 from src.routers.student_router import router as student_router
+from src.routers.instructor_router import router as instructor_router
 from src.core.infrastructure.exceptions.domain_exceptions import DomainError
 
 
@@ -15,6 +16,7 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(student_router)
+app.include_router(instructor_router)
 
 
 @app.exception_handler(DomainError)

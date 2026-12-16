@@ -27,7 +27,7 @@ __all__ = [
     "InstructorCreate",
     "InstructorResponse",
     "InstructorUpdate",
-    "InstructorEmploy"
+    "InstructorEmploy",
     "StudentCreate",
     "StudentEnroll",
     "StudentResponse",

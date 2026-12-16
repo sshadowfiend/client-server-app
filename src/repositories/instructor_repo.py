@@ -7,7 +7,6 @@ from src.models import InstructorORM
 
 if TYPE_CHECKING:
     from sqlalchemy.ext.asyncio import AsyncSession
-
     from src.schemas import InstructorCreate, InstructorUpdate
 
 
