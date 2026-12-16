@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 
 from src.core.infrastructure.connection_manager import manager
 from src.core.infrastructure.database import init_db
-from src.core.infrastructure.exceptions.domain_exceptions import DomainError
+from src.core.exceptions.domain_exceptions import DomainError
 from src.routers.instructor_router import router as instructor_router
 from src.routers.student_router import router as student_router
 

@@ -3,7 +3,7 @@ import uuid
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.core.infrastructure.exceptions.domain_exceptions import (
+from src.core.exceptions.domain_exceptions import (
     InstructorsAbsent,
     SameDepartmentTransfer,
     StudentNotFound,
