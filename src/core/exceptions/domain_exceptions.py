@@ -34,3 +34,8 @@ class LastInstructor(DomainError):
 class DepartmentNotFound(DomainError):
     status_code = 404
     detail = "Department not found"
+
+
+class GroupNotFound(DomainError):
+    status_code = 404
+    detail = "Group not found"
