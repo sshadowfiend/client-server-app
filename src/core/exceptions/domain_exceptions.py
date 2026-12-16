@@ -29,3 +29,8 @@ class InstructorNotFound(DomainError):
 class LastInstructor(DomainError):
     status_code = 409
     detail = "Can't transfer or delete last instructor"
+
+
+class DepartmentNotFound(DomainError):
+    status_code = 404
+    detail = "Department not found"

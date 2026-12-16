@@ -2,23 +2,25 @@ from contextlib import asynccontextmanager
 
 import uvicorn
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from src.core.infrastructure.connection_manager import manager
-from src.core.infrastructure.database import init_db
 from src.core.exceptions.domain_exceptions import DomainError
+from src.core.exceptions.validation_exceptions import ValidationException
 from src.routers.instructor_router import router as instructor_router
 from src.routers.student_router import router as student_router
+from src.routers.department_router import router as department_router
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    await init_db()
     yield
 
 app = FastAPI(lifespan=lifespan)
 app.include_router(student_router)
 app.include_router(instructor_router)
+app.include_router(department_router)
 
 
 @app.exception_handler(DomainError)
@@ -31,6 +33,17 @@ async def domain_error_handler(request: Request, exc: DomainError) -> JSONRespon
             "message": str(exc.message)
         },
     )
+
+
+'''@app.exception_handler()
+async def request_validation_error_handler(request: Request, exc: ValidationException) -> JSONResponse:
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={
+            "error": str(exc.status_code),
+            "detail": str(exc.detail)
+        }
+    )'''
 
 
 @app.websocket("/ws")
