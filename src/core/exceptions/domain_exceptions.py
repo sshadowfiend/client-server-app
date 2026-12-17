@@ -39,3 +39,8 @@ class DepartmentNotFound(DomainError):
 class GroupNotFound(DomainError):
     status_code = 404
     detail = "Group not found"
+
+
+class SubjectNotFound(DomainError):
+    status_code = 404
+    detail = "Subject not found"
