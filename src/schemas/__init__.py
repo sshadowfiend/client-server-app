@@ -13,8 +13,17 @@ from .student_schemas import (
     StudentEnroll,
     StudentResponse,
     StudentUpdate,
+    StudentWithGrades
 )
+
 from .subject_schemas import SubjectResponse
+from .grades_schemas import (
+    GradeCreate,
+    GradeAssign,
+    GradeUpdate,
+    GradeEdit,
+    GradeResponse
+)
 
 __all__ = [
     "DepartmentResponse",
@@ -29,5 +38,11 @@ __all__ = [
     "StudentEnroll",
     "StudentResponse",
     "StudentUpdate",
-    "SubjectResponse"
+    "SubjectResponse",
+    "StudentWithGrades",
+    "GradeCreate",
+    "GradeAssign",
+    "GradeUpdate",
+    "GradeEdit",
+    "GradeResponse"
 ]

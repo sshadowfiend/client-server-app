@@ -16,6 +16,7 @@ from src.schemas import (
     StudentEnroll,
     StudentResponse,
     StudentUpdate,
+    StudentWithGrades
 )
 
 from .utils import MutationResult
@@ -73,6 +74,12 @@ class StudentService:
     async def get(self, id: uuid.UUID) -> StudentResponse:
         student_orm = await self._get_orm_by_id(id=id)
         return StudentResponse.model_validate(student_orm)
+
+    async def get_with_grades(self, id: uuid.UUID) -> StudentWithGrades:
+        student = await self._student_repo.get_with_grades(id=id)
+        if student is None:
+            raise StudentNotFound()
+        return StudentWithGrades.model_validate(student)
 
     async def list(
             self,

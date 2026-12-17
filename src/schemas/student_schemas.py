@@ -1,10 +1,12 @@
 import datetime
 import uuid
-from typing import Annotated
+from typing import Annotated, List
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from .utils.human_schemas import HumanBase, HumanCreate, HumanEdit
+
+from .grades_schemas import GradeResponse
 
 
 class StudentBase(HumanBase):
@@ -35,6 +37,10 @@ class StudentResponse(StudentBase):
     enroll_date: datetime.date
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class StudentWithGrades(StudentResponse):
+    grades: List["GradeResponse"]
 
 
 class StudentEnroll(StudentCreate):

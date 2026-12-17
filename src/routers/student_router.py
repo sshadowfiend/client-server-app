@@ -8,6 +8,7 @@ from src.schemas import (
     StudentEdit,
     StudentEnroll,
     StudentResponse,
+    StudentWithGrades
 )
 
 router = APIRouter(
@@ -31,6 +32,11 @@ async def get_all(
 @router.get("/{id}", response_model=StudentResponse, status_code=status.HTTP_200_OK)
 async def get_by_id(id: uuid.UUID, service: StudentServiceDep):
     return await service.get(id=id)
+
+
+@router.get("{id}/grades", response_model=StudentWithGrades, status_code=status.HTTP_200_OK)
+async def get_with_grades(id: uuid.UUID, service: StudentServiceDep):
+    return await service.get_with_grades(id=id)
 
 
 @router.post("", response_model=StudentResponse, status_code=status.HTTP_201_CREATED)

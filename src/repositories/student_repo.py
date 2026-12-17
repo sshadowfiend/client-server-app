@@ -1,6 +1,8 @@
 import uuid
+from typing import List
 
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.models.student_orm import StudentORM
@@ -14,7 +16,14 @@ class StudentRepository:
     async def get(self, id: uuid.UUID) -> StudentORM | None:
         return await self._db.get(StudentORM, id)
 
-    async def list(self, department_id: uuid.UUID | None = None, group_id: uuid.UUID | None = None) -> list[StudentORM]:
+    async def get_with_grades(self, id: uuid.UUID) -> StudentORM | None:
+        return await self._db.get(StudentORM, id,
+            options=[
+                selectinload(StudentORM.grades)
+            ]
+        )
+
+    async def list(self, department_id: uuid.UUID | None = None, group_id: uuid.UUID | None = None) -> List[StudentORM]:
         stmt = select(StudentORM)
         if department_id is not None:
             stmt = stmt.where(StudentORM.department_id == department_id)
