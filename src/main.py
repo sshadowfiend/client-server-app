@@ -15,6 +15,7 @@ from src.routers.student_router import router as student_router
 from src.routers.department_router import router as department_router
 from src.routers.group_router import router as group_router
 from src.routers.subject_router import router as subject_router
+from src.routers.grade_router import router as grade_router
 
 
 @asynccontextmanager
@@ -27,6 +28,7 @@ app.include_router(instructor_router)
 app.include_router(department_router)
 app.include_router(group_router)
 app.include_router(subject_router)
+app.include_router(grade_router)
 
 
 @app.exception_handler(DomainError)

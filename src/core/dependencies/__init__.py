@@ -4,6 +4,7 @@ from .student_service import StudentServiceDep
 from .department_service import DepartmentServiceDep
 from .group_service import GroupServiceDep
 from .subject_service import SubjectServiceDep
+from .grade_service import GradeServiceDep
 
 __all__ = [
     "InstructorServiceDep",
@@ -11,5 +12,6 @@ __all__ = [
     "StudentServiceDep",
     "DepartmentServiceDep",
     "GroupServiceDep",
-    "SubjectServiceDep"
+    "SubjectServiceDep",
+    "GradeServiceDep"
 ]

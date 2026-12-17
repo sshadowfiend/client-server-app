@@ -44,3 +44,8 @@ class GroupNotFound(DomainError):
 class SubjectNotFound(DomainError):
     status_code = 404
     detail = "Subject not found"
+
+
+class GradeNotFound(DomainError):
+    status_code = 404
+    detail = "Grade not found"
