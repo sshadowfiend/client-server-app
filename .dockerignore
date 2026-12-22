@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+.idea
+.venv
+.pytest_cache
+.ruff_cache
+__pycache__
+*.py[cod]
+frontend
+node_modules
+Makefile
+README.md
+docker-compose.yml
+.dockerignore

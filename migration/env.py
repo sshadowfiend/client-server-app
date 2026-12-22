@@ -34,8 +34,8 @@ target_metadata = Base.metadata
 # my_important_option = config.get_main_option("my_important_option")
 # ... etc.
 def include_object(object, name, type_, reflected, compare_to):
-    # не трогать association tables
-    if type_ == "table" and name in ("subject_group", "subject_student"):
+    # не трогать существующие association tables
+    if type_ == "table" and name in ("subject_group", "subject_student") and reflected:
         return False
     return True
 
