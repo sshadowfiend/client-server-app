@@ -1,10 +1,9 @@
 import uuid
-from typing import List
 
 from fastapi import APIRouter, status
-from src.core.dependencies import SubjectServiceDep
-from src.schemas import SubjectResponse
 
+from backend.core.dependencies import SubjectServiceDep
+from backend.schemas import SubjectResponse
 
 router = APIRouter(
     prefix="/subjects",
@@ -12,7 +11,7 @@ router = APIRouter(
 )
 
 
-@router.get("", response_model=List[SubjectResponse], status_code=status.HTTP_200_OK)
+@router.get("", response_model=list[SubjectResponse], status_code=status.HTTP_200_OK)
 async def get_all(service: SubjectServiceDep):
     return await service.list()
 

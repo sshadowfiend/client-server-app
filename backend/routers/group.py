@@ -1,10 +1,8 @@
 import uuid
-from typing import List
 
 from fastapi import APIRouter, status
 from src.core.dependencies import GroupServiceDep
 from src.schemas import GroupResponse
-
 
 router = APIRouter(
     prefix="/groups",
@@ -12,7 +10,7 @@ router = APIRouter(
 )
 
 
-@router.get("", response_model=List[GroupResponse], status_code=status.HTTP_200_OK)
+@router.get("", response_model=list[GroupResponse], status_code=status.HTTP_200_OK)
 async def get_all(service: GroupServiceDep):
     return await service.list()
 

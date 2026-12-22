@@ -1,10 +1,9 @@
 import uuid
-from typing import List
 
 from fastapi import APIRouter, status
-from src.core.dependencies import GradeServiceDep
-from src.schemas import GradeResponse, GradeAssign, GradeEdit
 
+from backend.core.dependencies import GradeServiceDep
+from backend.schemas import GradeAssign, GradeEdit, GradeResponse
 
 router = APIRouter(
     prefix="/grades",

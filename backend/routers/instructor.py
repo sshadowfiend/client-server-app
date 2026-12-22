@@ -2,9 +2,9 @@ import uuid
 
 from fastapi import APIRouter, BackgroundTasks, status
 
-from src.core.dependencies import InstructorServiceDep
-from src.core.infrastructure.balance import run_balancing
-from src.schemas import InstructorEdit, InstructorEmploy, InstructorResponse
+from backend.core.dependencies import InstructorServiceDep
+from backend.core.infrastructure.balance import run_balancing
+from backend.schemas import InstructorEdit, InstructorEmploy, InstructorResponse
 
 router = APIRouter(
     prefix="/instructors",

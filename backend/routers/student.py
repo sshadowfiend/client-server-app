@@ -2,13 +2,13 @@ import uuid
 
 from fastapi import APIRouter, BackgroundTasks, status
 
-from src.core.dependencies import StudentServiceDep
-from src.core.infrastructure.balance import run_balancing
-from src.schemas import (
+from backend.core.dependencies import StudentServiceDep
+from backend.core.infrastructure.balance import run_balancing
+from backend.schemas import (
     StudentEdit,
     StudentEnroll,
     StudentResponse,
-    StudentWithGrades
+    StudentWithGrades,
 )
 
 router = APIRouter(
