@@ -3,8 +3,8 @@ import uuid
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.models import InstructorORM
-from src.schemas import InstructorCreate, InstructorUpdate
+from backend.models import InstructorORM
+from backend.schemas import InstructorCreate, InstructorUpdate
 
 
 class InstructorRepository:

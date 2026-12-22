@@ -2,8 +2,8 @@ import uuid
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.models import GradeORM
-from src.schemas import GradeCreate, GradeUpdate
+from backend.models import GradeORM
+from backend.schemas import GradeCreate, GradeUpdate
 
 
 class GradeRepository:

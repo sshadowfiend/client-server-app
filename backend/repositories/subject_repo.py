@@ -1,9 +1,9 @@
 import uuid
-from typing import List
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.models import SubjectORM
+
+from backend.models import SubjectORM
 
 
 class SubjectRepository:
@@ -13,6 +13,6 @@ class SubjectRepository:
     async def get(self, id: uuid.UUID) -> SubjectORM | None:
         return await self._db.get(SubjectORM, id)
 
-    async def list(self) -> List[SubjectORM]:
+    async def list(self) -> list[SubjectORM]:
         groups = await self._db.execute(select(SubjectORM))
         return groups.scalars().all()

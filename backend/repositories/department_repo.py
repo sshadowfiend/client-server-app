@@ -1,17 +1,16 @@
 import uuid
-from typing import List
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.models import DepartmentORM, InstructorORM, StudentORM
+from backend.models import DepartmentORM, InstructorORM, StudentORM
 
 
 class DepartmentRepository:
     def __init__(self, db: AsyncSession) -> None:
         self._db = db
 
-    async def list(self) -> List[DepartmentORM]:
+    async def list(self) -> list[DepartmentORM]:
         departments = await self._db.execute(select(DepartmentORM))
         return departments.scalars().all()
 
