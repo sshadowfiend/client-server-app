@@ -5,16 +5,17 @@ from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from src.core.config import settings
-
-from src.core.infrastructure.connection_manager import manager
-from src.core.exceptions.domain_exceptions import DomainError
-from src.routers.instructor_router import router as instructor_router
-from src.routers.student_router import router as student_router
-from src.routers.department_router import router as department_router
-from src.routers.group_router import router as group_router
-from src.routers.subject_router import router as subject_router
-from src.routers.grade_router import router as grade_router
+from backend.core.config import settings
+from backend.core.exceptions.domain_exceptions import DomainError
+from backend.core.infrastructure.connection_manager import manager
+from backend.routers import (
+    department_router,
+    grade_router,
+    group_router,
+    instructor_router,
+    student_router,
+    subject_router,
+)
 
 
 @asynccontextmanager
@@ -69,4 +70,3 @@ if __name__ == "__main__":
         port=settings.APP_PORT,
         reload=True
     )
-
