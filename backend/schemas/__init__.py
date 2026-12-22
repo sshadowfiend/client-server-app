@@ -1,32 +1,30 @@
-from .department_schemas import DepartmentResponse
-from .group_schemas import GroupResponse
-from .instructor_schemas import (
+from .department import DepartmentResponse
+from .grades import GradeAssign, GradeCreate, GradeEdit, GradeResponse, GradeUpdate
+from .group import GroupResponse
+from .instructor import (
     InstructorCreate,
     InstructorEdit,
     InstructorEmploy,
     InstructorResponse,
     InstructorUpdate,
 )
-from .student_schemas import (
+from .student import (
     StudentCreate,
     StudentEdit,
     StudentEnroll,
     StudentResponse,
     StudentUpdate,
-    StudentWithGrades
+    StudentWithGrades,
 )
-
-from .subject_schemas import SubjectResponse
-from .grades_schemas import (
-    GradeCreate,
-    GradeAssign,
-    GradeUpdate,
-    GradeEdit,
-    GradeResponse
-)
+from .subject import SubjectResponse
 
 __all__ = [
     "DepartmentResponse",
+    "GradeAssign",
+    "GradeCreate",
+    "GradeEdit",
+    "GradeResponse",
+    "GradeUpdate",
     "GroupResponse",
     "InstructorCreate",
     "InstructorEdit",
@@ -38,11 +36,6 @@ __all__ = [
     "StudentEnroll",
     "StudentResponse",
     "StudentUpdate",
-    "SubjectResponse",
     "StudentWithGrades",
-    "GradeCreate",
-    "GradeAssign",
-    "GradeUpdate",
-    "GradeEdit",
-    "GradeResponse"
+    "SubjectResponse"
 ]

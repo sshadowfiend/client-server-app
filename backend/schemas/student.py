@@ -1,12 +1,11 @@
 import datetime
 import uuid
-from typing import Annotated, List
+from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .utils.human_schemas import HumanBase, HumanCreate, HumanEdit
-
-from .grades_schemas import GradeResponse
+from .grades import GradeResponse
+from .utils.human import HumanBase, HumanCreate, HumanEdit
 
 
 class StudentBase(HumanBase):
@@ -40,7 +39,7 @@ class StudentResponse(StudentBase):
 
 
 class StudentWithGrades(StudentResponse):
-    grades: List["GradeResponse"]
+    grades: list["GradeResponse"]
 
 
 class StudentEnroll(StudentCreate):

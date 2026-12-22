@@ -1,7 +1,8 @@
 import uuid
 
 from pydantic import BaseModel, ConfigDict
-from src.models.utils.grades_enum import GradeValue
+
+from backend.models.utils.grades_enum import GradeValue
 
 
 class GradeBase(BaseModel):

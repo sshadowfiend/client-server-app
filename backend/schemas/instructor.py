@@ -4,7 +4,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from .utils.human_schemas import HumanBase, HumanCreate, HumanEdit
+from .utils.human import HumanBase, HumanCreate, HumanEdit
 
 
 class InstructorBase(HumanBase):
