@@ -11,11 +11,9 @@ class Settings(BaseSettings):
 
     ASYNC_DB_URL: str
     SYNC_DB_URL: str
-    TEST_DB_URL: str
-    DEBUG: bool = True
-    APP_HOST: str = "localhost"
-    APP_PORT: int = 8000
-    APP_NAME: str = "client-server-app"
+    APP_HOST: str
+    APP_PORT: int
+    APP_NAME: str
 
 
 settings = Settings()

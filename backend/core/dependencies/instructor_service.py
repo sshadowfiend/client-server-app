@@ -2,7 +2,7 @@ from typing import Annotated
 
 from fastapi import Depends
 
-from src.services.instructor_service import InstructorService
+from backend.services import InstructorService
 
 from .session import SessionDep
 

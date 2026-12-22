@@ -5,8 +5,8 @@ from math import ceil
 from sqlalchemy import create_engine, delete
 from sqlalchemy.orm import selectinload, sessionmaker
 
-from src.core.config import settings
-from src.models import DepartmentORM, GroupORM
+from backend.core.config import settings
+from backend.models import DepartmentORM, GroupORM
 
 from .connection_manager import manager
 

@@ -2,20 +2,40 @@ import asyncio
 
 from sqlalchemy import select
 
-from src.core.infrastructure.database.session import SessionLocal
-from src.models import DepartmentORM, SubjectORM
+from backend.core.infrastructure.database.session import SessionLocal
+from backend.models import DepartmentORM, SubjectORM
 
 departments = [
-    {"name": "ikss"},
-    {"name": "bts"},
-    {"name": "itp"}
-]
-subjects = [
-    {"name": "Математика", "department_name": "ikss"},
-    {"name": "Программирование", "department_name": "ikss"},
-    {"name": "Физика", "department_name": "bts"},
-    {"name": "История", "department_name": "bts"},
-    {"name": "Английский язык", "department_name": "itp"}
+    {
+        "name": "МАТ",
+        "subjects": [
+            "Математический анализ",
+            "Линейная алгебра",
+            "Теория вероятностей",
+            "Численные методы",
+            "Алгоритмы и структуры данных"
+        ]
+    },
+    {
+        "name": "ФИЗ",
+        "subjects": [
+            "Математический анализ",
+            "Общая физика",
+            "Термодинамика",
+            "Электродинамика",
+            "Концепции современного естествознания"
+        ]
+    },
+    {
+        "name": "ГУМ",
+        "subjects": [
+            "История",
+            "Философия",
+            "Иностранный язык",
+            "Социология",
+            "Экономика"
+        ]
+    }
 ]
 
 async def seed():
@@ -27,25 +47,23 @@ async def seed():
                 .where(DepartmentORM.name == dep["name"])
             )
             if exists is None:
-                department_orm = DepartmentORM(**dep)
+                department_orm = DepartmentORM(name=dep["name"])
                 db.add(department_orm)
                 await db.flush()
                 dep["id"] = department_orm.id
 
-
-        for sub in subjects:
-            exists = await db.scalar(
-                select(SubjectORM)
-                .where(SubjectORM.name == sub["name"])
-            )
-            if not exists:
-                department_id = next(dep["id"] for dep in departments if dep["name"] == sub["department_name"])
-                subject_orm = SubjectORM(
-                    name=sub["name"],
-                    department_id=department_id
+            for sub_name in dep["subjects"]:
+                exists = await db.scalar(
+                    select(SubjectORM)
+                    .where(SubjectORM.name == sub_name)
                 )
-                db.add(subject_orm)
-                await db.flush()
+                if not exists:
+                    subject_orm = SubjectORM(
+                        name=sub_name,
+                        department_id=dep["id"]
+                    )
+                    db.add(subject_orm)
+                    await db.flush()
 
         await db.commit()
 
