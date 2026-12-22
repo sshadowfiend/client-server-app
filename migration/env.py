@@ -6,9 +6,9 @@ from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
-from src.core.config import settings
-from src.core.infrastructure.database.base_model import Base
-from src.models import (
+from backend.core.config import settings
+from backend.core.infrastructure.database.base_model import Base
+from backend.models import (
     StudentORM, InstructorORM, GroupORM, DepartmentORM, SubjectORM, GradeORM
 )
 
