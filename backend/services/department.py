@@ -1,11 +1,11 @@
 import uuid
-from typing import List
 
 from sqlalchemy.ext.asyncio import AsyncSession
-from src.core.exceptions.domain_exceptions import DepartmentNotFound
-from src.repositories import DepartmentRepository
-from src.schemas import DepartmentResponse
-from src.models import DepartmentORM
+
+from backend.core.exceptions.domain_exceptions import DepartmentNotFound
+from backend.models import DepartmentORM
+from backend.repositories import DepartmentRepository
+from backend.schemas import DepartmentResponse
 
 
 class DepartmentService:
@@ -13,7 +13,7 @@ class DepartmentService:
         self._db = db
         self._department_repo = DepartmentRepository(db=db)
 
-    async def list(self) -> List[DepartmentResponse]:
+    async def list(self) -> list[DepartmentResponse]:
         departments = await self._department_repo.list()
         return [DepartmentResponse.model_validate(d) for d in departments]
 

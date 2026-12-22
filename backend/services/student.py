@@ -3,20 +3,20 @@ import uuid
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.core.exceptions.domain_exceptions import (
+from backend.core.exceptions.domain_exceptions import (
     InstructorsAbsent,
     SameDepartmentTransfer,
     StudentNotFound,
 )
-from src.models import StudentORM
-from src.repositories import DepartmentRepository, StudentRepository
-from src.schemas import (
+from backend.models import StudentORM
+from backend.repositories import DepartmentRepository, StudentRepository
+from backend.schemas import (
     StudentCreate,
     StudentEdit,
     StudentEnroll,
     StudentResponse,
     StudentUpdate,
-    StudentWithGrades
+    StudentWithGrades,
 )
 
 from .utils import MutationResult

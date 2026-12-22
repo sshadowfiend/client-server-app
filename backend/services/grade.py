@@ -2,15 +2,15 @@ import uuid
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.core.exceptions.domain_exceptions import GradeNotFound
-from src.repositories import GradeRepository
-from src.models import GradeORM
-from src.schemas import (
-    GradeCreate,
-    GradeUpdate,
-    GradeEdit,
+from backend.core.exceptions.domain_exceptions import GradeNotFound
+from backend.models import GradeORM
+from backend.repositories import GradeRepository
+from backend.schemas import (
     GradeAssign,
-    GradeResponse
+    GradeCreate,
+    GradeEdit,
+    GradeResponse,
+    GradeUpdate,
 )
 
 

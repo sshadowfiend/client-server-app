@@ -3,14 +3,14 @@ import uuid
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.core.exceptions.domain_exceptions import (
+from backend.core.exceptions.domain_exceptions import (
     InstructorNotFound,
     LastInstructor,
     SameDepartmentTransfer,
 )
-from src.models import InstructorORM
-from src.repositories import DepartmentRepository, InstructorRepository
-from src.schemas import (
+from backend.models import InstructorORM
+from backend.repositories import DepartmentRepository, InstructorRepository
+from backend.schemas import (
     InstructorCreate,
     InstructorEdit,
     InstructorEmploy,
@@ -98,5 +98,3 @@ class InstructorService:
         count_instructors_on_dep = await self._department_repo.count_instructors(id=department_id)
         if count_instructors_on_dep == 1 and count_students_on_dep != 0:
             raise LastInstructor()
-
-

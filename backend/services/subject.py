@@ -1,12 +1,11 @@
 import uuid
-from typing import List
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.repositories import SubjectRepository
-from src.models import SubjectORM
-from src.schemas import SubjectResponse
-from src.core.exceptions.domain_exceptions import SubjectNotFound
+from backend.core.exceptions.domain_exceptions import SubjectNotFound
+from backend.models import SubjectORM
+from backend.repositories import SubjectRepository
+from backend.schemas import SubjectResponse
 
 
 class SubjectService:
@@ -14,7 +13,7 @@ class SubjectService:
         self._db = db
         self._group_repo = SubjectRepository(db=db)
 
-    async def list(self) -> List[SubjectResponse]:
+    async def list(self) -> list[SubjectResponse]:
         groups_orm = await self._group_repo.list()
         return [SubjectResponse.model_validate(g) for g in groups_orm]
 

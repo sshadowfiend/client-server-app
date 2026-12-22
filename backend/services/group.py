@@ -1,12 +1,11 @@
 import uuid
-from typing import List
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.repositories import GroupRepository
-from src.models import GroupORM
-from src.schemas import GroupResponse
-from src.core.exceptions.domain_exceptions import GroupNotFound
+from backend.core.exceptions.domain_exceptions import GroupNotFound
+from backend.models import GroupORM
+from backend.repositories import GroupRepository
+from backend.schemas import GroupResponse
 
 
 class GroupService:
@@ -14,7 +13,7 @@ class GroupService:
         self._db = db
         self._group_repo = GroupRepository(db=db)
 
-    async def list(self) -> List[GroupResponse]:
+    async def list(self) -> list[GroupResponse]:
         groups_orm = await self._group_repo.list()
         return [GroupResponse.model_validate(g) for g in groups_orm]
 
