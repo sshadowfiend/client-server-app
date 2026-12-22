@@ -2,14 +2,13 @@ from contextlib import asynccontextmanager
 
 import uvicorn
 from fastapi import FastAPI, Request, WebSocket, WebSocketDisconnect
-from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from src.core.config import settings
 
 from src.core.infrastructure.connection_manager import manager
 from src.core.exceptions.domain_exceptions import DomainError
-from src.core.exceptions.validation_exceptions import ValidationException
 from src.routers.instructor_router import router as instructor_router
 from src.routers.student_router import router as student_router
 from src.routers.department_router import router as department_router
@@ -30,6 +29,16 @@ app.include_router(group_router)
 app.include_router(subject_router)
 app.include_router(grade_router)
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 @app.exception_handler(DomainError)
 async def domain_error_handler(request: Request, exc: DomainError) -> JSONResponse:
@@ -41,17 +50,6 @@ async def domain_error_handler(request: Request, exc: DomainError) -> JSONRespon
             "message": str(exc.message)
         },
     )
-
-
-'''@app.exception_handler()
-async def request_validation_error_handler(request: Request, exc: ValidationException) -> JSONResponse:
-    return JSONResponse(
-        status_code=exc.status_code,
-        content={
-            "error": str(exc.status_code),
-            "detail": str(exc.detail)
-        }
-    )'''
 
 
 @app.websocket("/ws")

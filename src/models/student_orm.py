@@ -43,5 +43,7 @@ class StudentORM(BaseModel):
     )
     grades: Mapped[list["GradeORM"]] = relationship(
         "GradeORM",
-        back_populates="student"
+        back_populates="student",
+        cascade="all, delete-orphan",
+        passive_deletes=True
     )

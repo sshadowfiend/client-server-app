@@ -22,11 +22,11 @@ async def assign(payload:GradeAssign, service: GradeServiceDep):
     return await service.assign(payload=payload)
 
 
-@router.patch("{id}", response_model=GradeResponse, status_code=status.HTTP_200_OK)
+@router.patch("/{id}", response_model=GradeResponse, status_code=status.HTTP_200_OK)
 async def edit(id: uuid.UUID, payload: GradeEdit, service: GradeServiceDep):
     return await service.edit(id=id, payload=payload)
 
 
-@router.delete("{id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete("/{id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete(id: uuid.UUID, service: GradeServiceDep):
     await service.delete(id=id)
