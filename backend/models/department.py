@@ -4,7 +4,7 @@ from sqlalchemy.orm import Mapped, relationship
 
 from backend.core.infrastructure.database import BaseModel
 
-from .utils.annotations import unique_str_40
+from .utils.annotations import unique_str_60
 
 if TYPE_CHECKING:
     from . import GroupORM, InstructorORM, StudentORM, SubjectORM
@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 class DepartmentORM(BaseModel):
     __tablename__ = "departments"
 
-    name: Mapped[unique_str_40]
+    name: Mapped[unique_str_60]
 
     subjects: Mapped[list["SubjectORM"]] = relationship(
         "SubjectORM",

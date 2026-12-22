@@ -1,8 +1,6 @@
 BIN := .venv/bin
 
-dev:
+run_backend:
 	docker start postgres_db
 	$(BIN)/alembic upgrade head
-	$(BIN)/uvicorn src.main:app --host 127.0.0.1 --port 8000 --reload
-	cd /frontend
-	npm run dev
+	$(BIN)/python3 -m backend.main

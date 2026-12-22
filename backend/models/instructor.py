@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.core.infrastructure.database import BaseModel
 
-from .utils.annotations import birth_date, created_at, str_40
+from .utils.annotations import birth_date, created_at, str_60
 
 if TYPE_CHECKING:
     from . import DepartmentORM, GroupORM
@@ -15,8 +15,8 @@ if TYPE_CHECKING:
 class InstructorORM(BaseModel):
     __tablename__ = "instructors"
 
-    first_name: Mapped[str_40]
-    last_name: Mapped[str_40]
+    first_name: Mapped[str_60]
+    last_name: Mapped[str_60]
     birth_date: Mapped[birth_date]
     employ_date: Mapped[created_at]
     department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id", ondelete="CASCADE"))

@@ -65,7 +65,7 @@ async def websocket_connection(ws: WebSocket):
 
 if __name__ == "__main__":
     uvicorn.run(
-        app="main:app",
+        app="backend.main:app",
         host=settings.APP_HOST,
         port=settings.APP_PORT,
         reload=True

@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.core.infrastructure.database import BaseModel
 
-from .utils.annotations import str_40
+from .utils.annotations import str_60
 from .utils.secodary_tables import subject_group, subject_student
 
 if TYPE_CHECKING:
@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 class SubjectORM(BaseModel):
     __tablename__ = "subjects"
 
-    name: Mapped[str_40]
+    name: Mapped[str_60]
     department_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("departments.id", ondelete="CASCADE"))
 
     department: Mapped["DepartmentORM"] = relationship(

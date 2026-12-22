@@ -1,8 +1,8 @@
 import uuid
 
 from fastapi import APIRouter, status
-from src.core.dependencies import GroupServiceDep
-from src.schemas import GroupResponse
+from backend.core.dependencies import GroupServiceDep
+from backend.schemas import GroupResponse
 
 router = APIRouter(
     prefix="/groups",

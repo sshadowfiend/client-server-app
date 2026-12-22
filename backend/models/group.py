@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.core.infrastructure.database import BaseModel
 
-from .utils.annotations import unique_str_40
+from .utils.annotations import unique_str_60
 from .utils.secodary_tables import subject_group
 
 if TYPE_CHECKING:
@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 class GroupORM(BaseModel):
     __tablename__ = "groups"
 
-    name: Mapped[unique_str_40]
+    name: Mapped[unique_str_60]
 
     instructor_id: Mapped[uuid.UUID | None] = mapped_column(
         ForeignKey("instructors.id", ondelete="SET NULL"),

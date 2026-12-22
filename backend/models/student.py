@@ -6,7 +6,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.core.infrastructure.database import BaseModel
 
-from .utils.annotations import birth_date, created_at, str_40
+from .utils.annotations import birth_date, created_at, str_60
 from .utils.secodary_tables import subject_student
 
 if TYPE_CHECKING:
@@ -16,8 +16,8 @@ if TYPE_CHECKING:
 class StudentORM(BaseModel):
     __tablename__ = "students"
 
-    first_name: Mapped[str_40]
-    last_name: Mapped[str_40]
+    first_name: Mapped[str_60]
+    last_name: Mapped[str_60]
     birth_date: Mapped[birth_date]
     enroll_date: Mapped[created_at]
 
