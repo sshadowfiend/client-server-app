@@ -4,12 +4,12 @@ from typing import TYPE_CHECKING
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from src.core.infrastructure.database import BaseModel
-from src.models.utils.annotations import birth_date, created_at, str_40
+from backend.core.infrastructure.database import BaseModel
+
+from .utils.annotations import birth_date, created_at, str_40
 
 if TYPE_CHECKING:
-    from .department_orm import DepartmentORM
-    from .group_orm import GroupORM
+    from . import DepartmentORM, GroupORM
 
 
 class InstructorORM(BaseModel):

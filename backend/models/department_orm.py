@@ -2,15 +2,12 @@ from typing import TYPE_CHECKING
 
 from sqlalchemy.orm import Mapped, relationship
 
-from src.core.infrastructure.database import BaseModel
+from backend.core.infrastructure.database import BaseModel
 
 from .utils.annotations import unique_str_40
 
 if TYPE_CHECKING:
-    from .group_orm import GroupORM
-    from .instructor_orm import InstructorORM
-    from .student_orm import StudentORM
-    from .subject_orm import SubjectORM
+    from . import GroupORM, InstructorORM, StudentORM, SubjectORM
 
 
 class DepartmentORM(BaseModel):

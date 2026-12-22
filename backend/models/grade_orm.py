@@ -4,11 +4,12 @@ from typing import TYPE_CHECKING
 from sqlalchemy import ForeignKey, Integer
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from src.core.infrastructure.database import BaseModel
-from src.models.utils.grades_enum import GradeValue
+from backend.core.infrastructure.database import BaseModel
+
+from .utils.grades_enum import GradeValue
 
 if TYPE_CHECKING:
-    from src.models import StudentORM, SubjectORM
+    from . import StudentORM, SubjectORM
 
 
 class GradeORM(BaseModel):

@@ -1,6 +1,6 @@
 from sqlalchemy import Column, ForeignKey, Table, Uuid
 
-from src.core.infrastructure.database import BaseModel
+from backend.core.infrastructure.database import BaseModel
 
 subject_student = Table(
     "subject_student",
@@ -35,4 +35,3 @@ subject_group = Table(
         primary_key=True
     )
 )
-

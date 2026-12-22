@@ -4,15 +4,13 @@ from typing import TYPE_CHECKING
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from src.core.infrastructure.database import BaseModel
-from src.models.utils.annotations import str_40
-from src.models.utils.secodary_tables import subject_group, subject_student
+from backend.core.infrastructure.database import BaseModel
+
+from .utils.annotations import str_40
+from .utils.secodary_tables import subject_group, subject_student
 
 if TYPE_CHECKING:
-    from .department_orm import DepartmentORM
-    from .grade_orm import GradeORM
-    from .group_orm import GroupORM
-    from .student_orm import StudentORM
+    from . import DepartmentORM, GradeORM, GroupORM, StudentORM
 
 
 class SubjectORM(BaseModel):
