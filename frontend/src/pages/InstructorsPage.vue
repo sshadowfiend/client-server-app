@@ -200,18 +200,6 @@ onMounted(() => {
 
 <template>
   <section class="page container">
-    <div class="page-head">
-      <div>
-        <p class="eyebrow">Управление составом</p>
-        <h1 class="page-title">Преподаватели</h1>
-        <p class="page-subtitle">Приём, редактирование, переводы между кафедрами и увольнение</p>
-      </div>
-      <button class="btn btn-primary btn-lg" type="button" :disabled="ws.balancing" @click="openCreate">
-        <span aria-hidden="true">+</span>
-        Принять преподавателя
-      </button>
-    </div>
-
     <div v-if="!data.loaded && data.loading" class="state-block">
       <span class="loader" aria-hidden="true"></span>
       <span>Загрузка данных…</span>
@@ -274,6 +262,16 @@ onMounted(() => {
               </option>
             </select>
           </div>
+
+          <button
+            class="btn btn-primary toolbar-action"
+            type="button"
+            :disabled="ws.balancing"
+            @click="openCreate"
+          >
+            <span aria-hidden="true">+</span>
+            Принять преподавателя
+          </button>
         </div>
 
         <div class="table-wrap">
@@ -294,9 +292,7 @@ onMounted(() => {
                 </td>
                 <td class="cell-nowrap">{{ formatDate(row.instructor.birth_date) }}</td>
                 <td class="cell-nowrap">{{ formatDate(row.instructor.employ_date) }}</td>
-                <td>
-                  <span class="tag tag--violet">{{ row.departmentName }}</span>
-                </td>
+                <td>{{ row.departmentName }}</td>
                 <td class="col-actions">
                   <div class="row-actions">
                     <button
@@ -338,15 +334,6 @@ onMounted(() => {
                           : 'В системе пока нет преподавателей — примите первого сотрудника.'
                       }}
                     </p>
-                    <button
-                      v-if="!data.instructors.length"
-                      class="btn btn-primary"
-                      type="button"
-                      :disabled="ws.balancing"
-                      @click="openCreate"
-                    >
-                      Принять преподавателя
-                    </button>
                   </div>
                 </td>
               </tr>
@@ -354,9 +341,6 @@ onMounted(() => {
           </table>
         </div>
 
-        <div class="table-footer">
-          Показано {{ rows.length }} из {{ data.instructors.length }}
-        </div>
       </div>
     </template>
 

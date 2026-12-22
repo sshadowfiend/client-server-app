@@ -1,20 +1,9 @@
 export const GRADE_OPTIONS = [
-  { value: 5, label: '5 — Отлично' },
-  { value: 4, label: '4 — Хорошо' },
-  { value: 3, label: '3 — Удовлетворительно' },
-  { value: 2, label: '2 — Неудовлетворительно' },
+  { value: 5, label: '5' },
+  { value: 4, label: '4' },
+  { value: 3, label: '3' },
+  { value: 2, label: '2' },
 ]
-
-const GRADE_WORDS = {
-  5: 'Отлично',
-  4: 'Хорошо',
-  3: 'Удовлетворительно',
-  2: 'Неудовлетворительно',
-}
-
-export function gradeWord(value) {
-  return GRADE_WORDS[Number(value)] || '—'
-}
 
 export function formatDate(value) {
   if (!value) return '—'

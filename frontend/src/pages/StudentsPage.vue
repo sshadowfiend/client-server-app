@@ -2,7 +2,6 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { api } from '../api'
 import ConfirmModal from '../components/ConfirmModal.vue'
-import GradesDrawer from '../components/GradesDrawer.vue'
 import StudentFormModal from '../components/StudentFormModal.vue'
 import TransferStudentModal from '../components/TransferStudentModal.vue'
 import { useDataStore } from '../stores/data'
@@ -18,17 +17,12 @@ const toasts = useToastsStore()
 const search = ref('')
 const departmentFilter = ref('')
 const groupFilter = ref('')
-const selectedStudentId = ref(null)
 
 const formModal = ref(null)
 const transferTarget = ref(null)
 const deleteTarget = ref(null)
 const submitting = ref(false)
 const modalError = ref('')
-
-const selectedStudent = computed(
-  () => data.students.find((student) => student.id === selectedStudentId.value) || null,
-)
 
 const sortedDepartments = computed(() =>
   [...data.departments].sort((a, b) => a.name.localeCompare(b.name, 'ru')),
@@ -44,16 +38,9 @@ const filterGroups = computed(() => {
 watch(departmentFilter, () => {
   if (
     groupFilter.value &&
-    groupFilter.value !== 'none' &&
     !filterGroups.value.some((group) => group.id === groupFilter.value)
   ) {
     groupFilter.value = ''
-  }
-})
-
-watch(selectedStudent, (student) => {
-  if (!student && selectedStudentId.value) {
-    selectedStudentId.value = null
   }
 })
 
@@ -71,14 +58,7 @@ const rows = computed(() => {
       if (departmentFilter.value && row.student.department_id !== departmentFilter.value) {
         return false
       }
-      if (groupFilter.value === 'none' && row.student.group_id) {
-        return false
-      }
-      if (
-        groupFilter.value &&
-        groupFilter.value !== 'none' &&
-        row.student.group_id !== groupFilter.value
-      ) {
+      if (groupFilter.value && row.student.group_id !== groupFilter.value) {
         return false
       }
       if (query) {
@@ -249,30 +229,6 @@ onMounted(() => {
 
 <template>
   <section class="page container">
-    <div class="page-head">
-      <div>
-        <p class="eyebrow">Управление составом</p>
-        <h1 class="page-title">Студенты</h1>
-        <p class="page-subtitle">Список студентов, их группы, кураторы и успеваемость</p>
-      </div>
-      <div class="page-head__actions">
-        <div class="page-stats">
-          <div class="stat-card">
-            <span class="stat-card__label">Всего студентов</span>
-            <strong class="stat-card__value">{{ data.students.length }}</strong>
-          </div>
-          <div class="stat-card">
-            <span class="stat-card__label">Групп</span>
-            <strong class="stat-card__value">{{ data.groups.length }}</strong>
-          </div>
-        </div>
-        <button class="btn btn-primary btn-lg" type="button" :disabled="ws.balancing" @click="openCreate">
-          <span aria-hidden="true">+</span>
-          Зачислить студента
-        </button>
-      </div>
-    </div>
-
     <div v-if="!data.loaded && data.loading" class="state-block">
       <span class="loader" aria-hidden="true"></span>
       <span>Загрузка данных…</span>
@@ -333,12 +289,21 @@ onMounted(() => {
 
             <select v-model="groupFilter" class="input select toolbar-select" aria-label="Фильтр по группе">
               <option value="">Все группы</option>
-              <option value="none">Без группы</option>
               <option v-for="group in filterGroups" :key="group.id" :value="group.id">
                 {{ group.name }}
               </option>
             </select>
           </div>
+
+          <button
+            class="btn btn-primary toolbar-action"
+            type="button"
+            :disabled="ws.balancing"
+            @click="openCreate"
+          >
+            <span aria-hidden="true">+</span>
+            Зачислить студента
+          </button>
         </div>
 
         <div class="table-wrap">
@@ -363,8 +328,8 @@ onMounted(() => {
                 <td class="cell-nowrap">{{ formatDate(row.student.enroll_date) }}</td>
                 <td>{{ row.departmentName }}</td>
                 <td>
-                  <span v-if="row.groupName" class="tag tag--blue">{{ row.groupName }}</span>
-                  <span v-else class="tag tag--muted">Не распределён</span>
+                  <span v-if="row.groupName">{{ row.groupName }}</span>
+                  <span v-else class="muted">Не распределён</span>
                 </td>
                 <td>
                   <span v-if="row.curatorName">{{ row.curatorName }}</span>
@@ -372,13 +337,12 @@ onMounted(() => {
                 </td>
                 <td class="col-actions">
                   <div class="row-actions">
-                    <button
+                    <router-link
                       class="btn btn-secondary btn-sm"
-                      type="button"
-                      @click="selectedStudentId = row.student.id"
+                      :to="`/students/${row.student.id}/grades`"
                     >
                       Оценки
-                    </button>
+                    </router-link>
                     <button
                       class="btn btn-ghost btn-sm"
                       type="button"
@@ -418,15 +382,6 @@ onMounted(() => {
                           : 'В системе пока нет студентов — зачислите первого.'
                       }}
                     </p>
-                    <button
-                      v-if="!data.students.length"
-                      class="btn btn-primary"
-                      type="button"
-                      :disabled="ws.balancing"
-                      @click="openCreate"
-                    >
-                      Зачислить студента
-                    </button>
                   </div>
                 </td>
               </tr>
@@ -434,18 +389,8 @@ onMounted(() => {
           </table>
         </div>
 
-        <div class="table-footer">
-          Показано {{ rows.length }} из {{ data.students.length }}
-        </div>
       </div>
     </template>
-
-    <GradesDrawer
-      v-if="selectedStudent"
-      :key="selectedStudent.id"
-      :student="selectedStudent"
-      @close="selectedStudentId = null"
-    />
 
     <StudentFormModal
       v-if="formModal"

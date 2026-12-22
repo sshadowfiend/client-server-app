@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import StudentsPage from '../pages/StudentsPage.vue'
+import GradesPage from '../pages/GradesPage.vue'
 import InstructorsPage from '../pages/InstructorsPage.vue'
 
 const routes = [
@@ -9,6 +10,12 @@ const routes = [
     name: 'students',
     component: StudentsPage,
     meta: { title: 'Студенты' },
+  },
+  {
+    path: '/students/:id/grades',
+    name: 'student-grades',
+    component: GradesPage,
+    meta: { title: 'Оценки студента' },
   },
   {
     path: '/instructors',

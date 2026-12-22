@@ -1,6 +1,12 @@
 <script setup>
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import ToastContainer from './components/ToastContainer.vue'
-import WsStatusWidget from './components/WsStatusWidget.vue'
+
+const route = useRoute()
+
+const isStudentsSection = computed(() => route.path.startsWith('/students'))
+const isInstructorsSection = computed(() => route.path.startsWith('/instructors'))
 </script>
 
 <template>
@@ -8,8 +14,20 @@ import WsStatusWidget from './components/WsStatusWidget.vue'
     <header class="app-header">
       <div class="container header-inner">
         <nav class="main-nav" aria-label="Разделы">
-          <router-link to="/students" class="nav-link">Студенты</router-link>
-          <router-link to="/instructors" class="nav-link">Преподаватели</router-link>
+          <router-link
+            to="/students"
+            class="nav-link"
+            :class="{ 'router-link-active': isStudentsSection }"
+          >
+            Студенты
+          </router-link>
+          <router-link
+            to="/instructors"
+            class="nav-link"
+            :class="{ 'router-link-active': isInstructorsSection }"
+          >
+            Преподаватели
+          </router-link>
         </nav>
       </div>
     </header>
@@ -18,7 +36,6 @@ import WsStatusWidget from './components/WsStatusWidget.vue'
       <router-view />
     </main>
 
-    <WsStatusWidget />
     <ToastContainer />
   </div>
 </template>
